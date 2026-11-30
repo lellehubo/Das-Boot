@@ -37,8 +37,10 @@ import sys
 
 import fitz  # pymupdf
 
-FULL = re.compile(r"^([01]\d|2[0-3])\.([0-5]\d)$")
-FRAGMENT = re.compile(r"^([0-5]\d)$")
+# Times may carry a note suffix (e.g. "n" for "Går ej 24 dec", "x" for ice caveat).
+# Match with an optional trailing lowercase run; strip it when extracting the value.
+FULL = re.compile(r"^([01]\d|2[0-3])\.([0-5]\d)[a-z]*$")
+FRAGMENT = re.compile(r"^([0-5]\d)[a-z]*$")
 
 # Day-type headings. "Lordag," is the first word of "Lordag, sondag och helgdag".
 # The summer table runs Monday-Friday as one type; the autumn table splits Friday
@@ -104,13 +106,13 @@ def read_row(words, row_y, warnings):
     samples = []
     for _x, text in cells:
         if FULL.match(text):
-            current = text.replace(".", ":")
+            current = text[:5].replace(".", ":")  # strip any note suffix (n, x, …)
             if samples and times:
                 times += expand(times[-1], current, samples, warnings)
             samples = []
             times.append(current)
         elif FRAGMENT.match(text):
-            samples.append(int(text))
+            samples.append(int(text[:2]))  # strip any note suffix
     return times
 
 
@@ -169,6 +171,13 @@ def check(times, label, warnings):
         warnings.append(f"{label}: not chronological")
     if len(times) != len(set(times)):
         warnings.append(f"{label}: contains duplicates")
+    for i in range(1, len(times)):
+        gap = (to_minutes(times[i]) - to_minutes(times[i - 1])) % 1440
+        if gap < 3:
+            warnings.append(
+                f"{label}: suspiciously close departures {times[i-1]} and {times[i]} "
+                f"(gap {gap} min) — may be an expander artifact, please verify"
+            )
 
 
 # Boat legs the "Jobbet" scenarios need, per direction, as
@@ -196,7 +205,7 @@ def row_cells(words, row_y):
     """Printed times on one row, keyed by column x. Compressed cells are skipped:
     a sample column carries no hour, so it cannot be paired with an arrival."""
     return {
-        round(x0): text.replace(".", ":")
+        round(x0): text[:5].replace(".", ":")  # strip any note suffix (n, x, …)
         for x0, y0, _x1, _y1, text, *_ in words
         if abs(y0 - row_y) < ROW_TOLERANCE and FULL.match(text)
     }
