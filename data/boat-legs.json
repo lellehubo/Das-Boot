@@ -2263,6 +2263,473 @@
      }
     }
    }
+  },
+  {
+   "from": "2026-12-13",
+   "to": "2027-03-29",
+   "valid": "13 december 2026–29 mars 2027",
+   "legs": {
+    "ropsten": {
+     "vardag": {
+      "saltsjoqvarn": {
+       "06:16": {
+        "frihamnen_pier": "06:54"
+       },
+       "05:46": {
+        "frihamnen_pier": "06:24"
+       },
+       "06:31": {
+        "frihamnen_pier": "07:09"
+       },
+       "09:46": {
+        "frihamnen_pier": "10:27"
+       },
+       "14:16": {
+        "frihamnen_pier": "14:57"
+       },
+       "14:46": {
+        "frihamnen_pier": "15:28"
+       },
+       "15:16": {
+        "frihamnen_pier": "15:58"
+       },
+       "18:46": {
+        "frihamnen_pier": "19:28"
+       },
+       "19:16": {
+        "frihamnen_pier": "19:55"
+       },
+       "19:46": {
+        "frihamnen_pier": "20:25"
+       },
+       "20:16": {
+        "frihamnen_pier": "20:55"
+       },
+       "17:46": {
+        "frihamnen_pier": "18:28"
+       },
+       "18:16": {
+        "frihamnen_pier": "18:58"
+       },
+       "20:46": {
+        "frihamnen_pier": "21:24"
+       },
+       "23:16": {
+        "frihamnen_pier": "23:54"
+       }
+      },
+      "allmanna_grand": {
+       "06:08": {
+        "saltsjoqvarn": "06:16"
+       },
+       "05:38": {
+        "saltsjoqvarn": "05:46"
+       },
+       "06:23": {
+        "saltsjoqvarn": "06:31"
+       },
+       "07:08": {
+        "saltsjoqvarn": "07:15"
+       },
+       "09:38": {
+        "saltsjoqvarn": "09:46"
+       },
+       "14:08": {
+        "saltsjoqvarn": "14:16"
+       },
+       "14:38": {
+        "saltsjoqvarn": "14:46"
+       },
+       "15:08": {
+        "saltsjoqvarn": "15:16"
+       },
+       "18:38": {
+        "saltsjoqvarn": "18:46"
+       },
+       "19:08": {
+        "saltsjoqvarn": "19:16"
+       },
+       "19:38": {
+        "saltsjoqvarn": "19:46"
+       },
+       "20:08": {
+        "saltsjoqvarn": "20:16"
+       },
+       "17:38": {
+        "saltsjoqvarn": "17:46"
+       },
+       "17:53": {
+        "saltsjoqvarn": "18:01"
+       },
+       "18:08": {
+        "saltsjoqvarn": "18:16"
+       },
+       "18:23": {
+        "saltsjoqvarn": "18:31"
+       },
+       "20:38": {
+        "saltsjoqvarn": "20:46"
+       },
+       "23:08": {
+        "saltsjoqvarn": "23:16"
+       }
+      }
+     },
+     "helg": {
+      "saltsjoqvarn": {
+       "08:16": {
+        "frihamnen_pier": "08:55"
+       },
+       "07:16": {
+        "frihamnen_pier": "07:55"
+       },
+       "08:46": {
+        "frihamnen_pier": "09:25"
+       },
+       "13:16": {
+        "frihamnen_pier": "13:59"
+       },
+       "13:46": {
+        "frihamnen_pier": "14:29"
+       },
+       "14:16": {
+        "frihamnen_pier": "14:59"
+       },
+       "14:46": {
+        "frihamnen_pier": "15:29"
+       },
+       "15:16": {
+        "frihamnen_pier": "15:59"
+       },
+       "15:46": {
+        "frihamnen_pier": "16:29"
+       },
+       "17:46": {
+        "frihamnen_pier": "18:29"
+       },
+       "18:16": {
+        "frihamnen_pier": "18:59"
+       },
+       "19:16": {
+        "frihamnen_pier": "19:57"
+       },
+       "18:46": {
+        "frihamnen_pier": "19:29"
+       },
+       "19:46": {
+        "frihamnen_pier": "20:27"
+       },
+       "20:16": {
+        "frihamnen_pier": "20:57"
+       },
+       "20:46": {
+        "frihamnen_pier": "21:23"
+       },
+       "23:16": {
+        "frihamnen_pier": "23:53"
+       }
+      },
+      "allmanna_grand": {
+       "08:08": {
+        "saltsjoqvarn": "08:16"
+       },
+       "07:08": {
+        "saltsjoqvarn": "07:16"
+       },
+       "08:38": {
+        "saltsjoqvarn": "08:46"
+       },
+       "09:08": {
+        "saltsjoqvarn": "09:16"
+       },
+       "13:08": {
+        "saltsjoqvarn": "13:16"
+       },
+       "13:23": {
+        "saltsjoqvarn": "13:31"
+       },
+       "13:38": {
+        "saltsjoqvarn": "13:46"
+       },
+       "13:53": {
+        "saltsjoqvarn": "14:01"
+       },
+       "14:08": {
+        "saltsjoqvarn": "14:16"
+       },
+       "14:23": {
+        "saltsjoqvarn": "14:31"
+       },
+       "14:38": {
+        "saltsjoqvarn": "14:46"
+       },
+       "14:53": {
+        "saltsjoqvarn": "15:01"
+       },
+       "15:08": {
+        "saltsjoqvarn": "15:16"
+       },
+       "15:23": {
+        "saltsjoqvarn": "15:31"
+       },
+       "15:38": {
+        "saltsjoqvarn": "15:46"
+       },
+       "15:53": {
+        "saltsjoqvarn": "16:01"
+       },
+       "17:38": {
+        "saltsjoqvarn": "17:46"
+       },
+       "18:08": {
+        "saltsjoqvarn": "18:16"
+       },
+       "19:08": {
+        "saltsjoqvarn": "19:16"
+       },
+       "18:38": {
+        "saltsjoqvarn": "18:46"
+       },
+       "19:38": {
+        "saltsjoqvarn": "19:46"
+       },
+       "20:08": {
+        "saltsjoqvarn": "20:16"
+       },
+       "20:38": {
+        "saltsjoqvarn": "20:46"
+       },
+       "23:08": {
+        "saltsjoqvarn": "23:16"
+       }
+      }
+     }
+    },
+    "nybroplan": {
+     "vardag": {
+      "saltsjoqvarn": {
+       "06:35": {
+        "allmanna_grand": "06:43"
+       },
+       "05:55": {
+        "allmanna_grand": "06:03"
+       },
+       "07:08": {
+        "allmanna_grand": "07:16"
+       },
+       "07:24": {
+        "allmanna_grand": "07:32"
+       },
+       "07:39": {
+        "allmanna_grand": "07:47"
+       },
+       "07:54": {
+        "allmanna_grand": "08:02"
+       },
+       "08:09": {
+        "allmanna_grand": "08:17"
+       },
+       "08:24": {
+        "allmanna_grand": "08:32"
+       },
+       "08:39": {
+        "allmanna_grand": "08:47"
+       },
+       "08:54": {
+        "allmanna_grand": "09:02"
+       },
+       "09:09": {
+        "allmanna_grand": "09:17"
+       },
+       "09:23": {
+        "allmanna_grand": "09:31"
+       },
+       "09:38": {
+        "allmanna_grand": "09:46"
+       },
+       "09:53": {
+        "allmanna_grand": "10:01"
+       },
+       "10:08": {
+        "allmanna_grand": "10:16"
+       },
+       "15:38": {
+        "allmanna_grand": "15:46"
+       },
+       "16:08": {
+        "allmanna_grand": "16:16"
+       },
+       "18:08": {
+        "allmanna_grand": "18:16"
+       },
+       "18:41": {
+        "allmanna_grand": "18:49"
+       },
+       "19:08": {
+        "allmanna_grand": "19:16"
+       },
+       "19:37": {
+        "allmanna_grand": "19:45"
+       },
+       "20:07": {
+        "allmanna_grand": "20:15"
+       },
+       "20:37": {
+        "allmanna_grand": "20:45"
+       },
+       "21:04": {
+        "allmanna_grand": "21:11"
+       },
+       "23:34": {
+        "allmanna_grand": "23:41"
+       }
+      },
+      "frihamnen_pier": {
+       "05:58": {
+        "saltsjoqvarn": "06:35"
+       },
+       "05:18": {
+        "saltsjoqvarn": "05:55"
+       },
+       "06:26": {
+        "saltsjoqvarn": "07:08"
+       },
+       "06:56": {
+        "saltsjoqvarn": "07:39"
+       },
+       "07:26": {
+        "saltsjoqvarn": "08:09"
+       },
+       "07:56": {
+        "saltsjoqvarn": "08:39"
+       },
+       "08:26": {
+        "saltsjoqvarn": "09:09"
+       },
+       "08:59": {
+        "saltsjoqvarn": "09:38"
+       },
+       "09:29": {
+        "saltsjoqvarn": "10:08"
+       },
+       "14:59": {
+        "saltsjoqvarn": "15:38"
+       },
+       "18:29": {
+        "saltsjoqvarn": "19:08"
+       },
+       "18:59": {
+        "saltsjoqvarn": "19:37"
+       },
+       "19:29": {
+        "saltsjoqvarn": "20:07"
+       },
+       "19:59": {
+        "saltsjoqvarn": "20:37"
+       },
+       "20:28": {
+        "saltsjoqvarn": "21:04"
+       },
+       "22:58": {
+        "saltsjoqvarn": "23:34"
+       }
+      }
+     },
+     "helg": {
+      "saltsjoqvarn": {
+       "08:35": {
+        "allmanna_grand": "08:43"
+       },
+       "07:35": {
+        "allmanna_grand": "07:43"
+       },
+       "09:05": {
+        "allmanna_grand": "09:13"
+       },
+       "09:37": {
+        "allmanna_grand": "09:45"
+       },
+       "09:52": {
+        "allmanna_grand": "10:00"
+       },
+       "13:22": {
+        "allmanna_grand": "13:30"
+       },
+       "13:38": {
+        "allmanna_grand": "13:46"
+       },
+       "14:07": {
+        "allmanna_grand": "14:15"
+       },
+       "14:37": {
+        "allmanna_grand": "14:45"
+       },
+       "15:07": {
+        "allmanna_grand": "15:15"
+       },
+       "15:37": {
+        "allmanna_grand": "15:45"
+       },
+       "16:07": {
+        "allmanna_grand": "16:15"
+       },
+       "16:37": {
+        "allmanna_grand": "16:45"
+       },
+       "17:07": {
+        "allmanna_grand": "17:15"
+       },
+       "17:37": {
+        "allmanna_grand": "17:45"
+       },
+       "18:07": {
+        "allmanna_grand": "18:15"
+       },
+       "18:38": {
+        "allmanna_grand": "18:46"
+       },
+       "20:38": {
+        "allmanna_grand": "20:46"
+       },
+       "21:05": {
+        "allmanna_grand": "21:13"
+       },
+       "23:35": {
+        "allmanna_grand": "23:43"
+       }
+      },
+      "frihamnen_pier": {
+       "07:58": {
+        "saltsjoqvarn": "08:35"
+       },
+       "06:58": {
+        "saltsjoqvarn": "07:35"
+       },
+       "08:28": {
+        "saltsjoqvarn": "09:05"
+       },
+       "08:56": {
+        "saltsjoqvarn": "09:37"
+       },
+       "12:59": {
+        "saltsjoqvarn": "13:38"
+       },
+       "17:59": {
+        "saltsjoqvarn": "18:38"
+       },
+       "19:59": {
+        "saltsjoqvarn": "20:38"
+       },
+       "20:28": {
+        "saltsjoqvarn": "21:05"
+       },
+       "22:58": {
+        "saltsjoqvarn": "23:35"
+       }
+      }
+     }
+    }
+   }
   }
  ]
 }
