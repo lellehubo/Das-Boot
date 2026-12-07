@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "note": "Till fots-lagets promenadvag, i ordning mot jobbet. Hemat ar samma vag baklanges. Varje punkt med site_id ar en hallplats dar bussen eller sparvagnen kan plocka upp en. Djurgardsbron och Karlaplan ar en punkt var trots tva namn: site 1100 rymmer bade sparvagnen vid Djurgardsbron och 67:ans hallplats Strandvagen, och site 9222 bade 67:ans Karlaplan och buss 1:s Vartavagen.",
+  "pace": {
+    "from": "allmanna_grand",
+    "to": "tegeluddsvagen_3",
+    "minutes": 48,
+    "note": "Gangtakten harleds ur den uppmatta promenaden i leg-times.json. Vagen nedan ar raka streck mellan punkterna och blir kortare an den verkliga, sa en takt fran samma streck ger ratt minuter."
+  },
+  "points": {
+    "allmanna_grand": { "label": "Allmänna gränd", "lat": 59.32408, "lon": 18.09462 },
+    "liljevalchs": { "label": "Liljevalchs", "lat": 59.32524, "lon": 18.09714, "site_id": 1406 },
+    "nordiska_museet": { "label": "Nordiska museet", "lat": 59.32928, "lon": 18.09549, "site_id": 1408 },
+    "djurgardsbron": { "label": "Djurgårdsbron", "lat": 59.33205, "lon": 18.09259, "site_id": 1100 },
+    "historiska_museet": { "label": "Historiska museet", "lat": 59.33468, "lon": 18.09153, "site_id": 1103 },
+    "karlaplan": { "label": "Karlaplan", "lat": 59.33907, "lon": 18.09209, "site_id": 9222 },
+    "storskarsgatan": { "label": "Storskärsgatan", "lat": 59.3421, "lon": 18.09752, "site_id": 1143 },
+    "kampementsbacken": { "label": "Kampementsbacken", "lat": 59.3457, "lon": 18.10182, "site_id": 1142 },
+    "gardet": { "label": "Gärdet", "lat": 59.34808, "lon": 18.10228, "site_id": 9221 },
+    "sandhamnsplan": { "label": "Sandhamnsplan", "lat": 59.34679, "lon": 18.10743, "site_id": 1141 },
+    "tegeluddsvagen_3": { "label": "Tegeluddsvägen 3", "lat": 59.35045, "lon": 18.1013 },
+    "hangovagen_office": { "label": "Hangövägen", "lat": 59.3487, "lon": 18.1115 }
+  },
+  "trunk": [
+    "allmanna_grand",
+    "liljevalchs",
+    "nordiska_museet",
+    "djurgardsbron",
+    "historiska_museet",
+    "karlaplan",
+    "storskarsgatan",
+    "kampementsbacken",
+    "gardet"
+  ],
+  "tails": {
+    "tegeluddsvagen_3": ["tegeluddsvagen_3"],
+    "hangovagen_office": ["sandhamnsplan", "hangovagen_office"]
+  },
+  "tails_note": "Efter Gardet skiljer sig kontoren. Till Hangovagen fortsatter buss 1 till Sandhamnsplan, som ligger narmare an Gardet, sa vagen dit gar forbi den hallplatsen.",
+  "lines": {
+    "7": {
+      "mode": "TRAM",
+      "stops": ["liljevalchs", "nordiska_museet", "djurgardsbron"],
+      "to_work_direction_code": 2,
+      "wait_max": 4,
+      "note": "Mot T-Centralen. Efter Djurgardsbron svanger den mot Nybroplan, bort fran promenaden."
+    },
+    "67": {
+      "mode": "BUS",
+      "stops": ["liljevalchs", "nordiska_museet", "djurgardsbron", "historiska_museet", "karlaplan"],
+      "to_work_direction_code": 2,
+      "wait_max": 4,
+      "note": "Mot Frosundavik. Gar hela promenaden langs Djurgardsvagen och Narvavagen."
+    },
+    "1": {
+      "mode": "BUS",
+      "stops": ["karlaplan", "storskarsgatan", "kampementsbacken", "gardet", "sandhamnsplan"],
+      "to_work_direction_code": 2,
+      "wait_max": 8,
+      "note": "Mot Frihamnen, langs Vartavagen. Langre vantan ar okej har: den vill han helst inte ga."
+    }
+  }
+}
