@@ -267,6 +267,36 @@ test("sommartabellen planerar med sina egna dagtyper", () => {
   assert.equal(toClock(plan.leaveAt), "07:29");
 });
 
+test("vintertabellen tar över 13 december, med julafton som egen dagtyp", () => {
+  const autumn = tableFor("2026-12-12");
+  const winter = tableFor("2026-12-13");
+  assert.notEqual(autumn, winter, "12 och 13 december ska ge olika tabeller");
+  assert.equal(tableFor("2027-03-29"), winter);
+  assert.deepEqual(Object.keys(winter.legs.nybroplan).sort(), ["helg", "julafton", "vardag"]);
+  // Turerna märkta "n" (Går ej 24 dec) finns på helgen men inte på julafton.
+  assert.ok(winter.legs.nybroplan.helg.saltsjoqvarn["16:07"]);
+  assert.equal(winter.legs.nybroplan.julafton.saltsjoqvarn["16:07"], undefined);
+  assert.equal(winter.legs.nybroplan.julafton.saltsjoqvarn["13:22"]?.allmanna_grand, "13:30");
+});
+
+test("vintertabellen planerar med sina egna dagtyper", () => {
+  // Onsdag 16 december är "vardag" i vintertabellen; båt 07:24 mot Nybroplan.
+  const ctx = {
+    data,
+    weights,
+    boatLegs: tableFor("2026-12-16").legs,
+    dayType: "vardag",
+    now: toMinutes("07:00"),
+    departures: feed({
+      1442: [{ line: "80", mode: "SHIP", scheduled: "07:24", destination: "Nybroplan" }],
+      1406: [{ line: "7", mode: "TRAM", scheduled: "07:45" }],
+    }),
+  };
+  const plan = planScenario(byId("boat_bike_djurgarden"), TEGEL, ctx);
+  assert.ok(!plan.broken, `skulle planeras, men: ${plan.broken?.reason}`);
+  assert.equal(toClock(plan.leaveAt), "07:21");
+});
+
 test("oprövat scenario är markerat", () => {
   const plan = planScenario(DIRECT_UNTESTED, TEGEL, ctxAt("07:00"));
   assert.equal(plan.untested, true);
