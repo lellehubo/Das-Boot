@@ -1,0 +1,1063 @@
+{
+ "schema_version": 1,
+ "note": "Alla hallplatser for 67, 7 och 1 i bada riktningar, byggd av tools/build-line-stops.py ur Journey Planner och /v1/sites. min ar planerade minuter fran forsta hallplatsen, for att rakna restid mellan tva hallplatser.",
+ "built": "2026-12-16",
+ "lines": {
+  "67": {
+   "mode": "BUS",
+   "directions": {
+    "1": [
+     {
+      "name": "Frösundavik",
+      "site_id": 3416,
+      "lat": 59.36916,
+      "lon": 18.029556,
+      "min": 0.0
+     },
+     {
+      "name": "Frösunda strand",
+      "site_id": 3417,
+      "lat": 59.3697,
+      "lon": 18.024337,
+      "min": 1.3
+     },
+     {
+      "name": "Frösunda port",
+      "site_id": 3458,
+      "lat": 59.371023,
+      "lon": 18.016764,
+      "min": 3.5
+     },
+     {
+      "name": "Frösunda torg",
+      "site_id": 3455,
+      "lat": 59.369549,
+      "lon": 18.016782,
+      "min": 4.0
+     },
+     {
+      "name": "Lilla Frösunda",
+      "site_id": 3452,
+      "lat": 59.367361,
+      "lon": 18.013108,
+      "min": 5.0
+     },
+     {
+      "name": "Solna station",
+      "site_id": 9509,
+      "lat": 59.364565,
+      "lon": 18.010844,
+      "min": 8.0
+     },
+     {
+      "name": "Södra Långgatan",
+      "site_id": 3451,
+      "lat": 59.362875,
+      "lon": 18.005903,
+      "min": 9.3
+     },
+     {
+      "name": "Solna stadshus",
+      "site_id": 3463,
+      "lat": 59.358627,
+      "lon": 18.005293,
+      "min": 12.4
+     },
+     {
+      "name": "Albydal",
+      "site_id": 3462,
+      "lat": 59.356141,
+      "lon": 18.010799,
+      "min": 13.9
+     },
+     {
+      "name": "Industrivägen",
+      "site_id": 3461,
+      "lat": 59.354378,
+      "lon": 18.015902,
+      "min": 15.2
+     },
+     {
+      "name": "Karolinska institutet Biomedicum",
+      "site_id": 3406,
+      "lat": 59.349964,
+      "lon": 18.025469,
+      "min": 19.0
+     },
+     {
+      "name": "Hagaplan",
+      "site_id": 3401,
+      "lat": 59.348686,
+      "lon": 18.028334,
+      "min": 19.8
+     },
+     {
+      "name": "Torsplan",
+      "site_id": 1065,
+      "lat": 59.345361,
+      "lon": 18.034048,
+      "min": 21.7
+     },
+     {
+      "name": "S:t Eriksgatan",
+      "site_id": 1059,
+      "lat": 59.342603,
+      "lon": 18.039536,
+      "min": 23.7
+     },
+     {
+      "name": "Odenplan",
+      "site_id": 9117,
+      "lat": 59.343098,
+      "lon": 18.050541,
+      "min": 27.0
+     },
+     {
+      "name": "Stadsbiblioteket",
+      "site_id": 1030,
+      "lat": 59.344284,
+      "lon": 18.05664,
+      "min": 28.7
+     },
+     {
+      "name": "Roslagsgatan",
+      "site_id": 1083,
+      "lat": 59.345549,
+      "lon": 18.061743,
+      "min": 30.2
+     },
+     {
+      "name": "Valhallavägen",
+      "site_id": 1082,
+      "lat": 59.34657,
+      "lon": 18.066109,
+      "min": 31.4
+     },
+     {
+      "name": "Östra station",
+      "site_id": 9204,
+      "lat": 59.345397,
+      "lon": 18.07104,
+      "min": 34.0
+     },
+     {
+      "name": "Runebergsplan",
+      "site_id": 1087,
+      "lat": 59.341335,
+      "lon": 18.071633,
+      "min": 36.6
+     },
+     {
+      "name": "Humlegården (på Karlavägen)",
+      "site_id": 1128,
+      "lat": 59.340249,
+      "lon": 18.076987,
+      "min": 38.1
+     },
+     {
+      "name": "Nybrogatan",
+      "site_id": 1125,
+      "lat": 59.339475,
+      "lon": 18.080742,
+      "min": 39.2
+     },
+     {
+      "name": "Skeppargatan",
+      "site_id": 1116,
+      "lat": 59.338169,
+      "lon": 18.087111,
+      "min": 41.1
+     },
+     {
+      "name": "Karlaplan",
+      "site_id": 9222,
+      "lat": 59.338252,
+      "lon": 18.090668,
+      "min": 44.0
+     },
+     {
+      "name": "Historiska museet",
+      "site_id": 1103,
+      "lat": 59.33439,
+      "lon": 18.091639,
+      "min": 46.0
+     },
+     {
+      "name": "Strandvägen",
+      "site_id": 1101,
+      "lat": 59.332245,
+      "lon": 18.092887,
+      "min": 46.8
+     },
+     {
+      "name": "Nordiska museet/Vasamuseet",
+      "site_id": 1408,
+      "lat": 59.328909,
+      "lon": 18.095977,
+      "min": 48.3
+     },
+     {
+      "name": "Liljevalchs/Gröna Lund",
+      "site_id": 1406,
+      "lat": 59.325019,
+      "lon": 18.097118,
+      "min": 50.0
+     },
+     {
+      "name": "Skansen",
+      "site_id": 1405,
+      "lat": 59.323662,
+      "lon": 18.101942,
+      "min": 52.0
+     },
+     {
+      "name": "Djurgårdsskolan",
+      "site_id": 1403,
+      "lat": 59.323167,
+      "lon": 18.105563,
+      "min": 52.6
+     },
+     {
+      "name": "Waldemarsudde",
+      "site_id": 1400,
+      "lat": 59.322778,
+      "lon": 18.112363,
+      "min": 53.7
+     },
+     {
+      "name": "Manilla",
+      "site_id": 1426,
+      "lat": 59.323245,
+      "lon": 18.133761,
+      "min": 58.0
+     },
+     {
+      "name": "Thielska galleriet",
+      "site_id": 1422,
+      "lat": 59.322856,
+      "lon": 18.146436,
+      "min": 61.4
+     },
+     {
+      "name": "Blockhusudden",
+      "site_id": 1420,
+      "lat": 59.321366,
+      "lon": 18.15426,
+      "min": 65.0
+     }
+    ],
+    "2": [
+     {
+      "name": "Blockhusudden",
+      "site_id": 1420,
+      "lat": 59.321366,
+      "lon": 18.15426,
+      "min": 0.0
+     },
+     {
+      "name": "Thielska galleriet",
+      "site_id": 1422,
+      "lat": 59.322888,
+      "lon": 18.146984,
+      "min": 1.1
+     },
+     {
+      "name": "Manilla",
+      "site_id": 1426,
+      "lat": 59.323236,
+      "lon": 18.133401,
+      "min": 3.0
+     },
+     {
+      "name": "Bellmansro",
+      "site_id": 1409,
+      "lat": 59.324038,
+      "lon": 18.111375,
+      "min": 6.6
+     },
+     {
+      "name": "Djurgårdsskolan",
+      "site_id": 1403,
+      "lat": 59.323314,
+      "lon": 18.104116,
+      "min": 7.8
+     },
+     {
+      "name": "Skansen",
+      "site_id": 1405,
+      "lat": 59.32402,
+      "lon": 18.101475,
+      "min": 9.0
+     },
+     {
+      "name": "Liljevalchs/Gröna Lund",
+      "site_id": 1406,
+      "lat": 59.325647,
+      "lon": 18.096957,
+      "min": 10.3
+     },
+     {
+      "name": "Nordiska museet/Vasamuseet",
+      "site_id": 1408,
+      "lat": 59.329413,
+      "lon": 18.095447,
+      "min": 12.1
+     },
+     {
+      "name": "Strandvägen",
+      "site_id": 1101,
+      "lat": 59.332855,
+      "lon": 18.093175,
+      "min": 13.6
+     },
+     {
+      "name": "Historiska museet",
+      "site_id": 1103,
+      "lat": 59.334486,
+      "lon": 18.092223,
+      "min": 14.3
+     },
+     {
+      "name": "Karlaplan",
+      "site_id": 9222,
+      "lat": 59.338311,
+      "lon": 18.090228,
+      "min": 17.0
+     },
+     {
+      "name": "Skeppargatan",
+      "site_id": 1116,
+      "lat": 59.338664,
+      "lon": 18.085916,
+      "min": 18.3
+     },
+     {
+      "name": "Nybrogatan",
+      "site_id": 1125,
+      "lat": 59.339672,
+      "lon": 18.080895,
+      "min": 19.8
+     },
+     {
+      "name": "Humlegården (på Karlavägen)",
+      "site_id": 1128,
+      "lat": 59.340735,
+      "lon": 18.075873,
+      "min": 21.4
+     },
+     {
+      "name": "Runebergsplan",
+      "site_id": 1087,
+      "lat": 59.342017,
+      "lon": 18.069819,
+      "min": 23.2
+     },
+     {
+      "name": "Östra station",
+      "site_id": 9204,
+      "lat": 59.345608,
+      "lon": 18.072226,
+      "min": 28.0
+     },
+     {
+      "name": "Odengatan",
+      "site_id": 1082,
+      "lat": 59.346478,
+      "lon": 18.065498,
+      "min": 29.9
+     },
+     {
+      "name": "Roslagsgatan",
+      "site_id": 1083,
+      "lat": 59.3451,
+      "lon": 18.05991,
+      "min": 31.5
+     },
+     {
+      "name": "Odenplan",
+      "site_id": 9117,
+      "lat": 59.342704,
+      "lon": 18.050047,
+      "min": 35.0
+     },
+     {
+      "name": "Dalagatan",
+      "site_id": 1053,
+      "lat": 59.34138,
+      "lon": 18.04489,
+      "min": 36.2
+     },
+     {
+      "name": "Karlbergsvägen",
+      "site_id": 1058,
+      "lat": 59.342118,
+      "lon": 18.036994,
+      "min": 39.0
+     },
+     {
+      "name": "Torsplan",
+      "site_id": 1065,
+      "lat": 59.344765,
+      "lon": 18.034694,
+      "min": 40.1
+     },
+     {
+      "name": "Hagaplan",
+      "site_id": 3401,
+      "lat": 59.347303,
+      "lon": 18.031254,
+      "min": 41.3
+     },
+     {
+      "name": "Karolinska institutet Biomedicum",
+      "site_id": 3406,
+      "lat": 59.349771,
+      "lon": 18.026232,
+      "min": 42.6
+     },
+     {
+      "name": "Industrivägen",
+      "site_id": 3461,
+      "lat": 59.355065,
+      "lon": 18.014931,
+      "min": 45.8
+     },
+     {
+      "name": "Albydal",
+      "site_id": 3462,
+      "lat": 59.357821,
+      "lon": 18.007529,
+      "min": 47.5
+     },
+     {
+      "name": "Solna stadshus",
+      "site_id": 3463,
+      "lat": 59.359561,
+      "lon": 18.003819,
+      "min": 48.5
+     },
+     {
+      "name": "Frösundaleden",
+      "site_id": 3464,
+      "lat": 59.361827,
+      "lon": 18.001403,
+      "min": 49.9
+     },
+     {
+      "name": "Södra Långgatan",
+      "site_id": 3451,
+      "lat": 59.363901,
+      "lon": 18.007898,
+      "min": 51.5
+     },
+     {
+      "name": "Solna station",
+      "site_id": 9509,
+      "lat": 59.364185,
+      "lon": 18.012389,
+      "min": 54.0
+     },
+     {
+      "name": "Lilla Frösunda",
+      "site_id": 3452,
+      "lat": 59.367467,
+      "lon": 18.013602,
+      "min": 57.4
+     },
+     {
+      "name": "Frösunda torg",
+      "site_id": 3455,
+      "lat": 59.369659,
+      "lon": 18.016863,
+      "min": 59.0
+     },
+     {
+      "name": "Frösunda port",
+      "site_id": 3458,
+      "lat": 59.371266,
+      "lon": 18.016674,
+      "min": 59.9
+     },
+     {
+      "name": "Frösunda",
+      "site_id": 3415,
+      "lat": 59.370556,
+      "lon": 18.021139,
+      "min": 61.8
+     },
+     {
+      "name": "Frösunda strand",
+      "site_id": 3417,
+      "lat": 59.369705,
+      "lon": 18.024499,
+      "min": 63.2
+     },
+     {
+      "name": "Frösundavik",
+      "site_id": 3416,
+      "lat": 59.369174,
+      "lon": 18.029547,
+      "min": 66.0
+     }
+    ]
+   }
+  },
+  "7": {
+   "mode": "TRAM",
+   "directions": {
+    "1": [
+     {
+      "name": "T-Centralen",
+      "site_id": 9001,
+      "lat": 59.332103,
+      "lon": 18.062138,
+      "min": 0.0
+     },
+     {
+      "name": "Kungsträdgården (på Hamngatan)",
+      "site_id": 1016,
+      "lat": 59.332781,
+      "lon": 18.071085,
+      "min": 3.0
+     },
+     {
+      "name": "Nybroplan",
+      "site_id": 1105,
+      "lat": 59.332662,
+      "lon": 18.076951,
+      "min": 4.0
+     },
+     {
+      "name": "Styrmansgatan",
+      "site_id": 1107,
+      "lat": 59.331448,
+      "lon": 18.084326,
+      "min": 6.0
+     },
+     {
+      "name": "Djurgårdsbron",
+      "site_id": 1100,
+      "lat": 59.331746,
+      "lon": 18.092672,
+      "min": 7.0
+     },
+     {
+      "name": "Nordiska museet/Vasamuseet",
+      "site_id": 1408,
+      "lat": 59.329281,
+      "lon": 18.095349,
+      "min": 9.0
+     },
+     {
+      "name": "Liljevalchs/Gröna Lund",
+      "site_id": 1406,
+      "lat": 59.325005,
+      "lon": 18.09728,
+      "min": 12.0
+     },
+     {
+      "name": "Skansen",
+      "site_id": 1405,
+      "lat": 59.323768,
+      "lon": 18.101691,
+      "min": 13.0
+     },
+     {
+      "name": "Djurgårdsskolan",
+      "site_id": 1403,
+      "lat": 59.323291,
+      "lon": 18.104718,
+      "min": 14.0
+     },
+     {
+      "name": "Waldemarsudde",
+      "site_id": 1400,
+      "lat": 59.322636,
+      "lon": 18.111384,
+      "min": 17.0
+     }
+    ],
+    "2": [
+     {
+      "name": "Waldemarsudde",
+      "site_id": 1400,
+      "lat": 59.322636,
+      "lon": 18.111384,
+      "min": 0.0
+     },
+     {
+      "name": "Bellmansro",
+      "site_id": 1409,
+      "lat": 59.324024,
+      "lon": 18.11053,
+      "min": 1.0
+     },
+     {
+      "name": "Djurgårdsskolan",
+      "site_id": 1403,
+      "lat": 59.323241,
+      "lon": 18.105212,
+      "min": 2.0
+     },
+     {
+      "name": "Skansen",
+      "site_id": 1405,
+      "lat": 59.324157,
+      "lon": 18.09949,
+      "min": 3.0
+     },
+     {
+      "name": "Liljevalchs/Gröna Lund",
+      "site_id": 1406,
+      "lat": 59.325436,
+      "lon": 18.096813,
+      "min": 5.0
+     },
+     {
+      "name": "Nordiska museet/Vasamuseet",
+      "site_id": 1408,
+      "lat": 59.329065,
+      "lon": 18.095591,
+      "min": 7.0
+     },
+     {
+      "name": "Djurgårdsbron",
+      "site_id": 1100,
+      "lat": 59.331865,
+      "lon": 18.092052,
+      "min": 8.0
+     },
+     {
+      "name": "Styrmansgatan",
+      "site_id": 1107,
+      "lat": 59.331677,
+      "lon": 18.083796,
+      "min": 10.0
+     },
+     {
+      "name": "Nybroplan",
+      "site_id": 1105,
+      "lat": 59.332878,
+      "lon": 18.076295,
+      "min": 11.0
+     },
+     {
+      "name": "Kungsträdgården (på Hamngatan)",
+      "site_id": 1016,
+      "lat": 59.332731,
+      "lon": 18.070169,
+      "min": 13.0
+     },
+     {
+      "name": "T-Centralen",
+      "site_id": 9001,
+      "lat": 59.332204,
+      "lon": 18.062075,
+      "min": 18.0
+     }
+    ]
+   }
+  },
+  "1": {
+   "mode": "BUS",
+   "directions": {
+    "1": [
+     {
+      "name": "Frihamnen",
+      "site_id": 1170,
+      "lat": 59.341857,
+      "lon": 18.118408,
+      "min": 0.0
+     },
+     {
+      "name": "Frihamnsporten",
+      "site_id": 1171,
+      "lat": 59.341101,
+      "lon": 18.113854,
+      "min": 1.3
+     },
+     {
+      "name": "Sehlstedtsgatan",
+      "site_id": 1173,
+      "lat": 59.342196,
+      "lon": 18.112686,
+      "min": 1.9
+     },
+     {
+      "name": "Östhammarsgatan",
+      "site_id": 1175,
+      "lat": 59.342974,
+      "lon": 18.110494,
+      "min": 2.7
+     },
+     {
+      "name": "Rökubbsgatan",
+      "site_id": 1140,
+      "lat": 59.345443,
+      "lon": 18.108904,
+      "min": 3.8
+     },
+     {
+      "name": "Sandhamnsplan",
+      "site_id": 1141,
+      "lat": 59.3469,
+      "lon": 18.107404,
+      "min": 4.4
+     },
+     {
+      "name": "Gärdet",
+      "site_id": 9221,
+      "lat": 59.34739,
+      "lon": 18.102176,
+      "min": 7.0
+     },
+     {
+      "name": "Kampementsbacken",
+      "site_id": 1142,
+      "lat": 59.345329,
+      "lon": 18.1017,
+      "min": 7.8
+     },
+     {
+      "name": "Storskärsgatan",
+      "site_id": 1143,
+      "lat": 59.342141,
+      "lon": 18.097612,
+      "min": 9.3
+     },
+     {
+      "name": "Värtavägen",
+      "site_id": 1115,
+      "lat": 59.340331,
+      "lon": 18.093247,
+      "min": 11.0
+     },
+     {
+      "name": "Jungfrugatan",
+      "site_id": 1124,
+      "lat": 59.34209,
+      "lon": 18.086231,
+      "min": 12.8
+     },
+     {
+      "name": "Nybrogatan",
+      "site_id": 1125,
+      "lat": 59.339672,
+      "lon": 18.080895,
+      "min": 14.9
+     },
+     {
+      "name": "Humlegården (på Sturegatan)",
+      "site_id": 1128,
+      "lat": 59.340047,
+      "lon": 18.075999,
+      "min": 16.3
+     },
+     {
+      "name": "Stureplan (på Sturegatan)",
+      "site_id": 1010,
+      "lat": 59.336561,
+      "lon": 18.073151,
+      "min": 18.0
+     },
+     {
+      "name": "Regeringsgatan",
+      "site_id": 1011,
+      "lat": 59.335906,
+      "lon": 18.066387,
+      "min": 19.6
+     },
+     {
+      "name": "Hötorget",
+      "site_id": 9119,
+      "lat": 59.334999,
+      "lon": 18.061303,
+      "min": 22.0
+     },
+     {
+      "name": "Cityterminalen (på Kungsbron)",
+      "site_id": 1007,
+      "lat": 59.333166,
+      "lon": 18.054224,
+      "min": 24.0
+     },
+     {
+      "name": "Kungsbroplan",
+      "site_id": 1210,
+      "lat": 59.332346,
+      "lon": 18.04878,
+      "min": 25.4
+     },
+     {
+      "name": "Scheelegatan",
+      "site_id": 1220,
+      "lat": 59.332946,
+      "lon": 18.044261,
+      "min": 26.5
+     },
+     {
+      "name": "Celsiusgatan",
+      "site_id": 1214,
+      "lat": 59.333831,
+      "lon": 18.037425,
+      "min": 28.2
+     },
+     {
+      "name": "S:t Eriksgatan",
+      "site_id": 1219,
+      "lat": 59.334614,
+      "lon": 18.031478,
+      "min": 29.7
+     },
+     {
+      "name": "Fridhemsplan",
+      "site_id": 9115,
+      "lat": 59.332662,
+      "lon": 18.029008,
+      "min": 32.0
+     },
+     {
+      "name": "Mariebergsgatan",
+      "site_id": 1231,
+      "lat": 59.331146,
+      "lon": 18.023403,
+      "min": 33.3
+     },
+     {
+      "name": "Fria Ukrainas plats",
+      "site_id": 1271,
+      "lat": 59.327283,
+      "lon": 18.017869,
+      "min": 35.3
+     },
+     {
+      "name": "Wivalliusgatan",
+      "site_id": 1272,
+      "lat": 59.326527,
+      "lon": 18.013054,
+      "min": 36.2
+     },
+     {
+      "name": "Lilla Essingen",
+      "site_id": 1275,
+      "lat": 59.325546,
+      "lon": 18.008985,
+      "min": 37.0
+     },
+     {
+      "name": "Primusgatan",
+      "site_id": 1276,
+      "lat": 59.325697,
+      "lon": 18.002705,
+      "min": 39.0
+     },
+     {
+      "name": "Broparken",
+      "site_id": 9811,
+      "lat": 59.32407,
+      "lon": 17.994594,
+      "min": 43.4
+     }
+    ],
+    "2": [
+     {
+      "name": "Broparken",
+      "site_id": 9811,
+      "lat": 59.324157,
+      "lon": 17.993875,
+      "min": 0.0
+     },
+     {
+      "name": "Primusgatan",
+      "site_id": 1276,
+      "lat": 59.325766,
+      "lon": 18.002885,
+      "min": 2.3
+     },
+     {
+      "name": "Lilla Essingen",
+      "site_id": 1275,
+      "lat": 59.325628,
+      "lon": 18.009308,
+      "min": 4.0
+     },
+     {
+      "name": "Wivalliusgatan",
+      "site_id": 1272,
+      "lat": 59.326559,
+      "lon": 18.013207,
+      "min": 5.1
+     },
+     {
+      "name": "Fria Ukrainas plats",
+      "site_id": 1271,
+      "lat": 59.327021,
+      "lon": 18.017303,
+      "min": 6.2
+     },
+     {
+      "name": "Mariebergsgatan",
+      "site_id": 1231,
+      "lat": 59.331769,
+      "lon": 18.025424,
+      "min": 10.1
+     },
+     {
+      "name": "Fridhemsplan",
+      "site_id": 9115,
+      "lat": 59.332703,
+      "lon": 18.029044,
+      "min": 12.3
+     },
+     {
+      "name": "S:t Eriksgatan",
+      "site_id": 1219,
+      "lat": 59.334339,
+      "lon": 18.033607,
+      "min": 14.1
+     },
+     {
+      "name": "Celsiusgatan",
+      "site_id": 1214,
+      "lat": 59.333501,
+      "lon": 18.040021,
+      "min": 15.5
+     },
+     {
+      "name": "Scheelegatan",
+      "site_id": 1220,
+      "lat": 59.332671,
+      "lon": 18.046328,
+      "min": 17.4
+     },
+     {
+      "name": "Cityterminalen (på Kungsbron)",
+      "site_id": 1007,
+      "lat": 59.333235,
+      "lon": 18.054484,
+      "min": 19.8
+     },
+     {
+      "name": "Hötorget",
+      "site_id": 9119,
+      "lat": 59.335283,
+      "lon": 18.062452,
+      "min": 23.3
+     },
+     {
+      "name": "Regeringsgatan",
+      "site_id": 1011,
+      "lat": 59.335906,
+      "lon": 18.066306,
+      "min": 24.3
+     },
+     {
+      "name": "Stureplan (på Sturegatan)",
+      "site_id": 1010,
+      "lat": 59.336552,
+      "lon": 18.073151,
+      "min": 26.2
+     },
+     {
+      "name": "Linnégatan",
+      "site_id": 1127,
+      "lat": 59.338691,
+      "lon": 18.074921,
+      "min": 27.4
+     },
+     {
+      "name": "Humlegården (på Karlavägen)",
+      "site_id": 1128,
+      "lat": 59.340249,
+      "lon": 18.076987,
+      "min": 28.5
+     },
+     {
+      "name": "Nybrogatan",
+      "site_id": 1125,
+      "lat": 59.339475,
+      "lon": 18.080742,
+      "min": 29.6
+     },
+     {
+      "name": "Jungfrugatan",
+      "site_id": 1124,
+      "lat": 59.341756,
+      "lon": 18.085665,
+      "min": 31.8
+     },
+     {
+      "name": "Värtavägen",
+      "site_id": 1115,
+      "lat": 59.33986,
+      "lon": 18.093336,
+      "min": 35.3
+     },
+     {
+      "name": "Storskärsgatan",
+      "site_id": 1143,
+      "lat": 59.342045,
+      "lon": 18.097478,
+      "min": 36.1
+     },
+     {
+      "name": "Kampementsbacken",
+      "site_id": 1142,
+      "lat": 59.346213,
+      "lon": 18.101879,
+      "min": 37.4
+     },
+     {
+      "name": "Gärdet",
+      "site_id": 9221,
+      "lat": 59.348434,
+      "lon": 18.102382,
+      "min": 38.3
+     },
+     {
+      "name": "Sandhamnsplan",
+      "site_id": 1141,
+      "lat": 59.346716,
+      "lon": 18.107584,
+      "min": 41.0
+     },
+     {
+      "name": "Rökubbsgatan",
+      "site_id": 1140,
+      "lat": 59.344229,
+      "lon": 18.110072,
+      "min": 42.9
+     },
+     {
+      "name": "Östhammarsgatan",
+      "site_id": 1175,
+      "lat": 59.34291,
+      "lon": 18.11044,
+      "min": 43.9
+     },
+     {
+      "name": "Sehlstedtsgatan",
+      "site_id": 1173,
+      "lat": 59.342214,
+      "lon": 18.112812,
+      "min": 45.4
+     },
+     {
+      "name": "Frihamnsporten",
+      "site_id": 1171,
+      "lat": 59.340844,
+      "lon": 18.113989,
+      "min": 46.6
+     },
+     {
+      "name": "Frihamnen",
+      "site_id": 1170,
+      "lat": 59.341156,
+      "lon": 18.117627,
+      "min": 49.3
+     }
+    ]
+   }
+  }
+ }
+}
