@@ -1,0 +1,93 @@
+# Renews line 80's timetable on its own, every Monday.
+#
+# tools/renew-timetable.py only writes a new period when SL's PDF and Journey
+# Planner agree exactly. Then the tests run and the change goes straight to
+# main, which Pages serves. Anything else opens (or updates) one issue, which
+# GitHub notifies the repo owner about.
+name: Tidtabell linje 80
+
+on:
+  schedule:
+    - cron: "0 5 * * 1"
+  workflow_dispatch:
+    inputs:
+      today:
+        description: "Kör som om det vore detta datum (YYYY-MM-DD), för test"
+        required: false
+
+permissions:
+  contents: write
+  issues: write
+  pages: write
+
+concurrency:
+  group: timetable
+  cancel-in-progress: false
+
+jobs:
+  renew:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      GH_TOKEN: ${{ github.token }}
+      ISSUE_TITLE: "Tidtabell linje 80 behöver en människa"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - run: pip install pymupdf
+
+      - name: Förnya om det behövs
+        id: renew
+        run: |
+          args="--report $RUNNER_TEMP/report.md --status $RUNNER_TEMP/status.txt"
+          if [ -n "${{ inputs.today }}" ]; then args="$args --today ${{ inputs.today }}"; fi
+          python tools/renew-timetable.py $args
+          echo "status=$(cat $RUNNER_TEMP/status.txt)" >> "$GITHUB_OUTPUT"
+          cat $RUNNER_TEMP/report.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Tester
+        id: tests
+        if: steps.renew.outputs.status == 'renewed'
+        run: node --test "tests/*.test.mjs"
+
+      - name: Publicera
+        if: steps.renew.outputs.status == 'renewed' && steps.tests.outcome == 'success' && inputs.today == ''
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html data/boat-legs.json
+          git commit -F - <<EOF
+          chore(staden): renew line 80 timetable automatically
+
+          $(cat $RUNNER_TEMP/report.md)
+          EOF
+          git push origin HEAD:main
+          # Pushes made with GITHUB_TOKEN may not start a Pages build on their own.
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" || true
+          # A renewal clears any earlier call for help.
+          gh issue list --state open --search "in:title \"$ISSUE_TITLE\"" --json number --jq '.[].number' \
+            | xargs -r -I{} gh issue close {} --comment "Löst: ny period publicerad i ${{ github.sha }}."
+
+      - name: Be om hjälp
+        if: failure() || steps.renew.outputs.status == 'needs-human'
+        run: |
+          {
+            echo "Den schemalagda förnyelsen kunde inte göra klart själv ($(date -u +%F))."
+            echo "Körning: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+            echo
+            cat $RUNNER_TEMP/report.md 2>/dev/null || echo "Ingen rapport skrevs."
+          } > $RUNNER_TEMP/issue.md
+          open=$(gh issue list --state open --search "in:title \"$ISSUE_TITLE\"" --json number --jq '.[0].number')
+          if [ -n "$open" ]; then
+            gh issue comment "$open" --body-file $RUNNER_TEMP/issue.md
+          else
+            gh issue create --title "$ISSUE_TITLE" --body-file $RUNNER_TEMP/issue.md
+          fi
