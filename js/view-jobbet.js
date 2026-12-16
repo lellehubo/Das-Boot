@@ -6,7 +6,7 @@
 // With static imports the browser keeps serving the previously cached copies even
 // when this file is refetched, which silently hides edits during development.
 const VERSION = new URL(import.meta.url).search;
-const [{ loadData, destinationsFor, DataError }, { departures, deviations }, engine, wx, wxScore, wxPhrase] =
+const [{ loadData, destinationsFor, DataError }, { departures, deviations }, engine, wx, wxScore, wxPhrase, walkView] =
   await Promise.all([
     import(`./data-layer.js${VERSION}`),
     import(`./api-sl.js${VERSION}`),
@@ -14,6 +14,7 @@ const [{ loadData, destinationsFor, DataError }, { departures, deviations }, eng
     import(`./weather.js${VERSION}`),
     import(`./weather-score.js${VERSION}`),
     import(`./weather-phrase.js${VERSION}`),
+    import(`./view-tillfots.js${VERSION}`),
   ]);
 const { planAll, toClock, toMinutes, defaultDirection, TO_WORK, TO_HOME } = engine;
 
@@ -27,6 +28,8 @@ let feeds = new Map();
 let lastFetch = 0;
 let fetching = false;
 let rankOpen = false;
+// "Till fots", once the corridor has loaded. Null keeps the button hidden.
+let walk = null;
 
 // Both ends of the commute, because the bike decision needs the afternoon at the
 // office as well as the morning at home. Null until the first fetch lands, and
@@ -554,6 +557,12 @@ function render(se) {
   el("jDestText").textContent =
     direction === TO_HOME ? data.node("home").label : destination.label;
 
+  if (walk?.active) {
+    walk.setRoute(destination.id, direction);
+    walk.render(se);
+    return;
+  }
+
   // Tidtabellen byter på datum, och dagtyperna skiljer sig mellan utgåvorna.
   const table =
     boatLegs.tables.find((t) => t.from <= se.iso && se.iso <= t.to) || boatLegs.tables.at(-1);
@@ -645,10 +654,20 @@ async function boot() {
     console.error(e);
     return;
   }
+  try {
+    walk = await walkView.createWalkMode({ departures, toClock, boatsHome });
+    el("jWalkBtn").hidden = false;
+  } catch (e) {
+    // The walk is an addition: without its corridor the rest of Jobbet still works.
+    console.warn(`till fots: ${e.message}`);
+  }
   const forNow = () => {
     const direction = currentDirection(window.nowSE());
     refreshWeather();
     refreshAlerts(direction);
+    // The walk fetches its own boards; planning every route as well would only
+    // double the calls SL is already counting.
+    if (walk?.active) return Promise.resolve();
     return refresh(direction);
   };
   await forNow();
@@ -670,6 +689,55 @@ for (const button of document.querySelectorAll("#jDirSeg button")) {
     render(se);
   });
 }
+
+/**
+ * Boats from Allmänna gränd that call at the home pier, as minutes, soonest first.
+ *
+ * Read from the board the walk already fetches. A boat counts only if the
+ * timetable has it reaching Saltsjöqvarn, the same test the engine applies.
+ */
+function boatsHome(feed) {
+  if (!feed || !boatLegs) return [];
+  const se = window.nowSE();
+  const table =
+    boatLegs.tables.find((t) => t.from <= se.iso && se.iso <= t.to) || boatLegs.tables.at(-1);
+  const runs = table.legs.ropsten?.[window.dayType(se)]?.allmanna_grand || {};
+  return feed.departures
+    .filter((d) => d.line === "80" && d.mode === "SHIP" && !d.cancelled && d.scheduled)
+    .filter((d) => runs[d.scheduled]?.saltsjoqvarn)
+    .map((d) => toMinutes(d.expected || d.scheduled))
+    .sort((a, b) => a - b);
+}
+
+/** Swap the route board for the walk panel, or back. */
+function showWalk(on) {
+  for (const id of ["jAlerts", "jBoats", "jWeather", "jBest", "jRank"]) {
+    if (on) el(id).style.display = "none";
+    // Alerts and weather decide their own visibility on the next render.
+    else if (id !== "jAlerts" && id !== "jWeather") el(id).style.display = "";
+  }
+  el("jWalk").hidden = !on;
+  el("jNote").hidden = on;
+  el("jWalkBtn").classList.toggle("active", on);
+  el("jWalkBtn").setAttribute("aria-pressed", on ? "true" : "false");
+  el("jWalkBtnTxt").textContent = on ? "Avsluta" : "Till fots";
+}
+
+el("jWalkBtn").addEventListener("click", () => {
+  if (!walk || !data) return;
+  const se = window.nowSE();
+  if (walk.active) {
+    walk.stop();
+    showWalk(false);
+    refresh(currentDirection(se)).then(() => render(window.nowSE()));
+  } else {
+    const destination = destinationsFor(data, se.iso)[0];
+    if (!destination) return;
+    walk.start(destination.id, currentDirection(se));
+    showWalk(true);
+  }
+  render(se);
+});
 
 el("jRankHead").addEventListener("click", () => {
   rankOpen = !rankOpen;
