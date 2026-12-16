@@ -37,8 +37,22 @@ import sys
 
 import fitz  # pymupdf
 
-FULL = re.compile(r"^([01]\d|2[0-3])\.([0-5]\d)$")
-FRAGMENT = re.compile(r"^([0-5]\d)$")
+# A trailing lowercase letter is a footnote marker ("15.31n", "16n"). The winter
+# 2026/27 edition uses "n" for "Gar ej 24 dec". The marker is stripped here and
+# reported on stderr, so the legend has to be read by hand.
+FULL = re.compile(r"^([01]\d|2[0-3])\.([0-5]\d)([a-z]?)$")
+FRAGMENT = re.compile(r"^([0-5]\d)([a-z]?)$")
+FOOTNOTE = re.compile(r"^[\d.]+([a-z])$")
+FOOTNOTES_SEEN = set()
+
+
+def strip_note(text):
+    note = FOOTNOTE.match(text)
+    if note:
+        FOOTNOTES_SEEN.add(note.group(1))
+        return text[:-1]
+    return text
+
 
 # Day-type headings. "Lordag," is the first word of "Lordag, sondag och helgdag".
 # The summer table runs Monday-Friday as one type; the autumn table splits Friday
@@ -82,7 +96,10 @@ def expand(previous, following, samples, warnings):
 
     start = to_minutes(previous)
     gap = (to_minutes(following) - start) % 1440
-    expanded = [to_clock((start + k) % 1440) for k in range(step, gap, step)]
+    # A filled-in run closer than half a step to the next printed departure is the
+    # pattern overrunning a shifted timing point, not a real boat: the winter 2026
+    # table prints 07.15, "every 30 min", then 09.46, which must not yield 09:45.
+    expanded = [to_clock((start + k) % 1440) for k in range(step, gap, step) if gap - k >= step / 2]
 
     unexpected = [t for t in expanded if int(t[3:]) not in samples]
     if unexpected:
@@ -103,6 +120,7 @@ def read_row(words, row_y, warnings):
     times = []
     samples = []
     for _x, text in cells:
+        text = strip_note(text)
         if FULL.match(text):
             current = text.replace(".", ":")
             if samples and times:
@@ -196,7 +214,7 @@ def row_cells(words, row_y):
     """Printed times on one row, keyed by column x. Compressed cells are skipped:
     a sample column carries no hour, so it cannot be paired with an arrival."""
     return {
-        round(x0): text.replace(".", ":")
+        round(x0): strip_note(text).replace(".", ":")
         for x0, y0, _x1, _y1, text, *_ in words
         if abs(y0 - row_y) < ROW_TOLERANCE and FULL.match(text)
     }
@@ -298,6 +316,8 @@ def main():
             for day_type, times in day_types.items():
                 check(times, f"{direction}/{day_type}", warnings)
 
+    for note in sorted(FOOTNOTES_SEEN):
+        warnings.append(f"footnote '{note}' found and ignored - check the legend for runs it excludes")
     for warning in warnings:
         print(f"warning: {warning}", file=sys.stderr)
 
