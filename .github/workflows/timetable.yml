@@ -91,3 +91,33 @@ jobs:
           else
             gh issue create --title "$ISSUE_TITLE" --body-file $RUNNER_TEMP/issue.md
           fi
+
+  # The new pier by the office in Värtahamnen, expected around April 2027. One
+  # open issue when SL lists it, so the dormant route can be woken by hand.
+  vartahamnen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      ISSUE_TITLE: "Värtahamnsbryggan finns hos SL"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Leta efter bryggan
+        id: watch
+        run: |
+          python tools/watch-vartahamnen.py --report $RUNNER_TEMP/report.md --status $RUNNER_TEMP/status.txt
+          echo "status=$(cat $RUNNER_TEMP/status.txt)" >> "$GITHUB_OUTPUT"
+          cat $RUNNER_TEMP/report.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Säg till
+        if: steps.watch.outputs.status == 'found'
+        run: |
+          open=$(gh issue list --state open --search "in:title \"$ISSUE_TITLE\"" --json number --jq '.[0].number')
+          if [ -z "$open" ]; then
+            gh issue create --title "$ISSUE_TITLE" --body-file $RUNNER_TEMP/report.md
+          fi
