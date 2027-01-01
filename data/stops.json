@@ -82,7 +82,8 @@
         "69",
         "76"
       ],
-      "corridor": "strandvagen"
+      "corridor": "strandvagen",
+      "note": "Site 1100 rymmer även 67:ans hållplats Strandvägen. Buss 76 mot Ropsten går härifrån till kontoret på 13 minuter."
     },
     "nybroplan": {
       "label": "Nybroplan",
@@ -189,7 +190,23 @@
         "76"
       ],
       "corridor": "gardet",
-      "note": "Närmaste hållplats med faktisk trafik vid Hangövägen."
+      "note": "Nästa hållplats söderut på 76. Hangövägen (site 1159) ligger närmare kontoret."
+    },
+    "hangovagen_stop": {
+      "label": "Hangövägen",
+      "type": "stop",
+      "site_id": 1159,
+      "gid": "9091001000001159",
+      "lat": 59.34855,
+      "lon": 18.11128,
+      "modes": [
+        "BUS"
+      ],
+      "lines": [
+        "76"
+      ],
+      "corridor": "gardet",
+      "note": "Buss 76 stannar utanför kontoret, cirka 80 meter från entrén. Mot Ropsten är direction_code 2, mot Norra Hammarbyhamnen 1."
     },
     "tegeluddsvagen_3": {
       "label": "Tegeluddsvägen 3",
@@ -199,11 +216,12 @@
       "corridor": "gardet"
     },
     "hangovagen_office": {
-      "label": "Hangövägen, nya kontoret",
+      "label": "Hangövägen 18",
       "type": "place",
-      "lat": 59.3487,
-      "lon": 18.1115,
-      "corridor": "gardet"
+      "lat": 59.34847,
+      "lon": 18.11106,
+      "corridor": "gardet",
+      "note": "Kontoret sedan hösten 2026. Koordinaten är adresspunkten för Hangövägen 18 i OpenStreetMap."
     },
     "vartahamnen_pier": {
       "label": "Värtahamnen, brygga",
@@ -221,7 +239,7 @@
       "corridor": "gardet",
       "status": "planned",
       "expected_open": "2027-04",
-      "note": "Finns inte i SL-datan än. Koordinaten är ungefärlig, satt till Värtahamnens färjeterminal (site 1154) tills bryggan dyker upp."
+      "note": "Ny brygga för linje 80 vid kontoret, väntad omkring april 2027 enligt Lelle. Inte bekräftad i någon offentlig källa i januari 2027 och finns inte i SL-datan än. Koordinaten är ungefärlig, satt till Värtahamnens färjeterminal (site 1154) tills bryggan dyker upp. tools/watch-vartahamnen.py letar efter den varje vecka."
     },
     "slussen": {
       "label": "Slussen",
@@ -370,10 +388,12 @@
         "nacka_strand",
         "dalenum",
         "frihamnen_pier",
+        "vartahamnen_pier",
         "ropsten"
       ],
       "forward_direction_code": 1,
-      "direction_note": "direction_code 1 ar mot Ropsten, alltsa framat i listan. Avlast ur SL:s realtidsflode."
+      "direction_note": "direction_code 1 ar mot Ropsten, alltsa framat i listan. Avlast ur SL:s realtidsflode.",
+      "vartahamnen_note": "vartahamnen_pier ar gissad mellan Frihamnen och Ropsten. Flytta den om SL lagger bryggan nagon annanstans i turordningen."
     },
     "7": {
       "note": "Sparvag City, hallplatserna i ordning osterut till vasterut. Bara de appen anvander.",
@@ -413,6 +433,15 @@
       ],
       "forward_direction_code": 2,
       "direction_note": "direction_code 2 ar mot Frihamnen och passerar Gardet. 1 ar mot Stora Essingen, at andra hallet."
+    },
+    "76": {
+      "note": "Buss 76, bara strackan appen anvander: Djurgardsbron till kontoret vid Hangovagen.",
+      "stops": [
+        "djurgardsbron",
+        "hangovagen_stop"
+      ],
+      "forward_direction_code": 2,
+      "direction_note": "direction_code 2 ar mot Ropsten, alltsa framat i listan. 1 ar mot Norra Hammarbyhamnen. Avlast pa tavlorna vid Hangovagen och Djurgardsbron 2027-01-01."
     }
   },
   "destination_aliases": {

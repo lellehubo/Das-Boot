@@ -46,10 +46,31 @@
     {
       "from": "allmanna_grand",
       "to": "hangovagen_office",
-      "bike": 18,
-      "walk": 57,
+      "bike": 16,
+      "walk": 52,
       "calibrated": false,
-      "note": "Cykeltiden satt för hand i väntan på en mätning. Den ursprungliga uppskattningen 21 min byggde på samma modell som gav 17 för Tegeluddsvägen, där mätningen visade 12-14. Kvar som calibrated: false - siffran är justerad, inte uppmätt. Gäller från 1 oktober 2026 då kontoret flyttar hit."
+      "note": "Till Hangövägen 18. Bästa cykelvägen (OSRM, januari 2027): Djurgårdsvägen, Djurgårdsbron, Strandvägen, Oxenstiernsgatan, genom Gärdet till Lindarängsvägen och Tegeluddsvägen, 4,0 km. OSRM säger 17,4 min; samma modell gav 16 min till Tegeluddsvägen 3 där mätningen visade 12-14, så 16 är OSRM nedskalat med den kvoten och avrundat uppåt. Vägen via Narvavägen, Karlaplan och Värtavägen är 4,5 km och 3-4 min längre. Gångtiden är OSRM:s 51 min, som gav 47 mot uppmätta 48 till Tegeluddsvägen. Båda ska mätas."
+    },
+    {
+      "from": "allmanna_grand",
+      "to": "djurgardsbron",
+      "walk": 16,
+      "calibrated": false,
+      "note": "Djurgårdsvägen förbi Nordiska museet och över bron till 76:ans hållplats på Strandvägen. OSRM, 1,2 km."
+    },
+    {
+      "from": "djurgardsbron",
+      "to": "hangovagen_stop",
+      "transit": 13,
+      "calibrated": true,
+      "note": "Buss 76 mot Ropsten, 13 min enligt Journey Planner en vardag i januari 2027. Åt andra hållet 12,5. Går var tjugonde minut."
+    },
+    {
+      "from": "hangovagen_stop",
+      "to": "hangovagen_office",
+      "walk": 1,
+      "calibrated": false,
+      "note": "80 meter."
     },
     {
       "from": "djurgardsbron",
@@ -104,9 +125,10 @@
     {
       "from": "gardet",
       "to": "hangovagen_office",
-      "walk": 11,
-      "bike": 4,
-      "calibrated": false
+      "walk": 9,
+      "bike": 5,
+      "calibrated": false,
+      "note": "OSRM, 660 m till Hangövägen 18."
     },
     {
       "from": "frihamnen_pier",
@@ -139,10 +161,10 @@
     {
       "from": "vartahamnen_pier",
       "to": "hangovagen_office",
-      "walk": 7,
-      "bike": 3,
+      "walk": 4,
+      "bike": 2,
       "calibrated": false,
-      "note": "Uppskattad mot ungefärlig bryggposition. Måste mätas om när bryggan finns."
+      "note": "Uppskattad från färjeterminalen, 300 m. Bryggan ska ligga vid kontoret, så den kan bli kortare. Måste mätas om när bryggan finns."
     },
     {
       "from": "karlaplan",

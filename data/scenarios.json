@@ -16,8 +16,40 @@
       "valid_to": null
     }
   ],
-  "note": "Destinationen valjs automatiskt pa dagens datum. Riktningen home_to_work vands spegelvant for hemresan, med samma ben i omvand ordning; label_home bar hemresans ordalydelse. priority ar anvandarens egen rangordning och styr listans ordning - lagre tal forst. priority_home galler hemresan: kostnaden speglas inte med benen, sa en vag kan vara bra at ena hallet och dalig at det andra. Frihamnen- och Ropsten-vagarna togs bort 2026-08-21 pa hans begaran: han vill inte ha dem foreslagna, inte ens i regn.",
+  "note": "Destinationen valjs automatiskt pa dagens datum. Riktningen home_to_work vands spegelvant for hemresan, med samma ben i omvand ordning; label_home bar hemresans ordalydelse. priority ar anvandarens egen rangordning och styr listans ordning - lagre tal forst. priority_home galler hemresan: kostnaden speglas inte med benen, sa en vag kan vara bra at ena hallet och dalig at det andra. Frihamnen- och Ropsten-vagarna togs bort 2026-08-21 pa hans begaran: han vill inte ha dem foreslagna, inte ens i regn. Den 1 januari 2027 kom buss 76 till (promenad fran Allmanna grand till Djurgardsbron) och en vilande vag med baten direkt till Vartahamnen.",
   "scenarios": [
+    {
+      "id": "boat_vartahamnen",
+      "label": "Båten direkt till Värtahamnen",
+      "label_home": "Båten hem från Värtahamnen",
+      "destinations": [
+        "hangovagen_office"
+      ],
+      "requires_bike": false,
+      "status": "dormant",
+      "priority": 0,
+      "priority_home": 0,
+      "legs": [
+        {
+          "type": "walk",
+          "from": "home",
+          "to": "saltsjoqvarn"
+        },
+        {
+          "type": "transit",
+          "mode": "SHIP",
+          "line": "80",
+          "from": "saltsjoqvarn",
+          "to": "vartahamnen_pier"
+        },
+        {
+          "type": "walk",
+          "from": "vartahamnen_pier",
+          "to": "$destination"
+        }
+      ],
+      "note": "Förstahandsvalet när bryggan i Värtahamnen öppnar, väntat omkring april 2027. Vilande tills dess. För att väcka den: sätt site_id och gid på vartahamnen_pier i stops.json, ta med bryggan i boat-legs.json (tools/renew-timetable.py) och ta bort status. tools/watch-vartahamnen.py öppnar ett issue när bryggan syns hos SL."
+    },
     {
       "id": "boat_bike_djurgarden",
       "label": "Båten till Allmänna gränd, cykel därifrån",
@@ -50,6 +82,50 @@
       ]
     },
     {
+      "id": "boat_walk_bus76",
+      "label": "Båten, promenad till Djurgårdsbron, buss 76",
+      "label_home": "Buss 76 till Djurgårdsbron, promenad till båten",
+      "destinations": [
+        "hangovagen_office"
+      ],
+      "requires_bike": false,
+      "priority": 2,
+      "priority_home": 2,
+      "legs": [
+        {
+          "type": "walk",
+          "from": "home",
+          "to": "saltsjoqvarn"
+        },
+        {
+          "type": "transit",
+          "mode": "SHIP",
+          "line": "80",
+          "from": "saltsjoqvarn",
+          "to": "allmanna_grand"
+        },
+        {
+          "type": "walk",
+          "from": "allmanna_grand",
+          "to": "djurgardsbron"
+        },
+        {
+          "type": "transit",
+          "mode": "BUS",
+          "line": "76",
+          "from": "djurgardsbron",
+          "to": "hangovagen_stop"
+        },
+        {
+          "type": "walk",
+          "from": "hangovagen_stop",
+          "to": "$destination"
+        }
+      ],
+      "note": "Tillagd 2027-01-01. 76 stannar utanför kontoret och vid Djurgårdsbron och går var tjugonde minut, så promenaden från båten ska tajmas mot den. Hem är det samma sak baklänges: gå från kontoret lagom till 76, en minut bort.",
+      "priority_note": "Tvåa åt båda hållen: minst promenad utan cykel, och inget byte mellan bussar."
+    },
+    {
       "id": "boat_tram_strandvagen",
       "label": "Båten och spårvagnen, promenad Strandvägen till Gärdet",
       "label_home": "Spårvagnen från Gärdet, båten från Allmänna gränd",
@@ -58,8 +134,8 @@
         "hangovagen_office"
       ],
       "requires_bike": false,
-      "priority": 2,
-      "priority_home": 4,
+      "priority": 3,
+      "priority_home": 5,
       "legs": [
         {
           "type": "walk",
@@ -102,8 +178,8 @@
         "hangovagen_office"
       ],
       "requires_bike": false,
-      "priority": 3,
-      "priority_home": 3,
+      "priority": 4,
+      "priority_home": 4,
       "legs": [
         {
           "type": "walk",
@@ -146,8 +222,8 @@
         "hangovagen_office"
       ],
       "requires_bike": false,
-      "priority": 4,
-      "priority_home": 2,
+      "priority": 5,
+      "priority_home": 3,
       "legs": [
         {
           "type": "walk",

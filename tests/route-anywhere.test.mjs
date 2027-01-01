@@ -18,7 +18,7 @@ const ODENPLAN = { lat: 59.3428, lon: 18.0496 };
 const STUREPLAN = { lat: 59.3355, lon: 18.0738 };
 const GARDET = { lat: 59.34808, lon: 18.10228 };
 
-const MODE = { 7: "TRAM", 67: "BUS", 1: "BUS" };
+const MODE = { 7: "TRAM", 67: "BUS", 1: "BUS", 76: "BUS" };
 const leg = (line, code) => legs.find((l) => l.line === line && l.directionCode === code);
 const stopOf = (line, code, name) => leg(line, code).stops.find((s) => s.name === name);
 
@@ -41,9 +41,9 @@ function boards(runs) {
 }
 
 test("line-stops.json har hela linjerna och känner promenadvägens hållplatser", () => {
-  assert.deepEqual(Object.keys(lineStops.lines).sort(), ["1", "67", "7"]);
+  assert.deepEqual(Object.keys(lineStops.lines).sort(), ["1", "67", "7", "76"]);
   const sites = new Set(legs.flatMap((l) => l.stops.map((s) => s.site_id)));
-  for (const id of [1406, 1408, 1100, 1103, 9222, 9221]) assert.ok(sites.has(id), `site ${id}`);
+  for (const id of [1406, 1408, 1100, 1103, 9222, 9221, 1159]) assert.ok(sites.has(id), `site ${id}`);
   for (const l of legs) {
     assert.ok(l.stops.every((s, i) => i === 0 || s.min >= l.stops[i - 1].min), `${l.line}/${l.directionCode} i ordning`);
   }
@@ -103,4 +103,27 @@ test("tavlorna som hämtas är få, så SL inte stryper", () => {
   for (const from of [ODENPLAN, STUREPLAN, GARDET]) {
     for (const goal of [OFFICE, PIER]) assert.ok(plan(legs, from, goal, pace).sites.length <= 8);
   }
+});
+
+// Hangövägen 18, kontoret sedan hösten 2026. Buss 76 stannar utanför.
+const HANGO = corridor.points.hangovagen_office;
+
+test("från båten vid Allmänna gränd: gå till Djurgårdsbron och ta 76 till kontoret", () => {
+  const p = plan(legs, PIER, HANGO, pace);
+  const bron = stopOf("76", 2, "Djurgårdsbron");
+  assert.ok(p.sites.includes(bron.site_id), "76:ans tavla vid Djurgårdsbron hämtas");
+  const r = trips(legs, PIER, HANGO, boards([["76", 2, "Djurgårdsbron", 14]]), NOW, pace);
+  const best = r.trips[0];
+  assert.equal(best.rides[0].line, "76");
+  assert.equal(best.rides[0].alight.name, "Hangövägen");
+  assert.ok(best.finishAt < r.onFoot - 10, "mycket fortare än att gå hela vägen");
+});
+
+test("från kontoret: 76 från Hangövägen mot bron, sedan promenad till båten", () => {
+  const r = trips(legs, HANGO, PIER, boards([["76", 1, "Hangövägen", 3]]), NOW, pace);
+  const best = r.trips[0];
+  assert.equal(best.rides[0].line, "76");
+  assert.equal(best.rides[0].board.name, "Hangövägen");
+  assert.equal(best.rides[0].alight.name, "Djurgårdsbron");
+  assert.ok(best.leaveAt >= NOW + 1 && best.leaveAt <= NOW + 3, "gå från kontoret lagom till bussen");
 });

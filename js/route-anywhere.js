@@ -1,5 +1,6 @@
 // "Till fots" away from the walk: from wherever the phone is, the quickest way to
-// the office, or to the boat home, using only buss 67, spårvagn 7 and buss 1.
+// the office, or to the boat home, using only buss 67, spårvagn 7, buss 1 and
+// buss 76 (Djurgårdsbron to the office at Hangövägen).
 //
 // Journey Planner cannot be told to stick to those lines (see api-sl.js), so the
 // trip is put together here: walk to a stop, ride, at most one change, walk on.

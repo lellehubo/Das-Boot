@@ -194,23 +194,38 @@ function delayChip(plan) {
   return `<span class="tag late">${esc(late[0].line)} ${worst} min sen</span>`;
 }
 
-/** Next line 80 departure from a pier, optionally limited to one sailing direction. */
-function nextBoatFrom(nodeId, se, directionCode) {
+/**
+ * Next departure from a stop, optionally limited to one direction. Line 80 by
+ * default; `walk` is the minutes from the door to the stop, so a run you can no
+ * longer walk to is skipped and `leave` says when to go.
+ */
+function nextBoatFrom(nodeId, se, directionCode, { line = "80", mode = "SHIP", walk = 0 } = {}) {
   const node = data.node(nodeId);
   const feed = node && feeds.get(node.site_id);
   if (!feed) return null;
 
   let best = null;
   for (const d of feed.departures) {
-    if (d.line !== "80" || d.mode !== "SHIP" || d.cancelled || !d.scheduled) continue;
+    if (d.line !== line || d.mode !== mode || d.cancelled || !d.scheduled) continue;
     if (directionCode && d.directionCode !== directionCode) continue;
     const departs = toMinutes(d.expected || d.scheduled);
     const diff = departs - se.min;
-    if (diff < -1) continue;
+    if (diff < walk - 1) continue;
     if (!best || diff < best.diff)
-      best = { diff, departs, destination: d.destination, delay: d.delay ?? 0 };
+      best = { diff, departs, destination: d.destination, delay: d.delay ?? 0, leave: walk ? departs - walk : null };
   }
   return best;
+}
+
+/**
+ * Buss 76 from outside the office towards Djurgårdsbron, with the time to walk
+ * out. Only while the office is at Hangövägen: the card has nothing to say for
+ * any other destination.
+ */
+function bus76Card(se) {
+  if (destinationsFor(data, se.iso)[0]?.node !== "hangovagen_office") return null;
+  const walk = data.legTime("hangovagen_stop", "hangovagen_office", "walk") ?? 1;
+  return ["76 mot Djurgårdsbron", nextBoatFrom("hangovagen_stop", se, 1, { line: "76", mode: "BUS", walk })];
 }
 
 /**
@@ -222,10 +237,7 @@ function nextBoatFrom(nodeId, se, directionCode) {
  */
 function boatCards(se, direction) {
   if (direction === TO_HOME) {
-    return [
-      ["Från Allmänna gränd", nextBoatFrom("allmanna_grand", se, 1)],
-      ["Från Frihamnen", nextBoatFrom("frihamnen_pier", se, 2)],
-    ];
+    return [["Från Allmänna gränd", nextBoatFrom("allmanna_grand", se, 1)], bus76Card(se)].filter(Boolean);
   }
   const home = nextBoatFrom(HOME_PIER, se);
   return [
@@ -243,7 +255,9 @@ function renderBoats(se, direction) {
       return (
         `<div class="boatcard"><div class="bdir">${label}</div>` +
         `<div class="btime">${toClock(boat.departs)}</div>` +
-        `<div class="bcd${soon}">${fmtCountdown(boat.diff)} · ${esc(boat.destination)}</div></div>`
+        (boat.leave != null
+          ? `<div class="bcd${boat.leave - se.min < 6 ? " soon" : ""}">gå ${toClock(boat.leave)} · ${fmtCountdown(boat.leave - se.min)}</div></div>`
+          : `<div class="bcd${soon}">${fmtCountdown(boat.diff)} · ${esc(boat.destination)}</div></div>`)
       );
     })
     .join("");

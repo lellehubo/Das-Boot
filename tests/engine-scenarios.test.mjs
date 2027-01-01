@@ -53,6 +53,7 @@ function feed(entries) {
         expected: d.expected || d.scheduled,
         cancelled: d.cancelled === true,
         destination: d.destination || "",
+        directionCode: d.directionCode,
         journeyId: d.journeyId || 1,
       })),
       stopDeviations: [],
@@ -564,12 +565,14 @@ test("Frihamnen och Ropsten föreslås inte längre", () => {
 test("rangordningen speglas inte — buss 1 är bra hem, klen på morgonen", () => {
   const ut = planScenario(byId("boat_bus67_bus1_gardet"), TEGEL, ctxAt("07:00"));
   const hem = planScenario(byId("boat_bus67_bus1_gardet"), TEGEL, homeCtx("16:00"));
-  assert.equal(ut.priority, 4, "sist på morgonen: ett byte extra och senare framme");
-  assert.equal(hem.priority, 2, "tvåa hem: 5 min gång till Gärdet i stället för 21 till Karlaplan");
+  assert.ok(ut.priority > hem.priority, "ett byte extra på morgonen, men hem sparar den promenaden till Karlaplan");
 
   // Spårvagnen går åt andra hållet: bra ut, sämst hem.
-  assert.equal(planScenario(byId("boat_tram_strandvagen"), TEGEL, ctxAt("07:00")).priority, 2);
-  assert.equal(planScenario(byId("boat_tram_strandvagen"), TEGEL, homeCtx("16:00")).priority, 4);
+  const spårUt = planScenario(byId("boat_tram_strandvagen"), TEGEL, ctxAt("07:00")).priority;
+  const spårHem = planScenario(byId("boat_tram_strandvagen"), TEGEL, homeCtx("16:00")).priority;
+  assert.ok(spårUt < ut.priority, "spårvagnen före buss 1 på morgonen");
+  const hemma = data.scenarios.scenarios.filter((s) => s.status !== "dormant").map((s) => s.priority_home ?? s.priority);
+  assert.equal(spårHem, Math.max(...hemma), "spårvagnen sist hem");
 });
 
 test("utan priority_home gäller morgonens ordning även hem", () => {
@@ -655,4 +658,61 @@ test("towards filtrerar på bussens skylt", () => {
   const plan = planScenario(bara, TEGEL, ctx);
   assert.ok(!plan.broken, `skulle planeras: ${plan.broken?.reason}`);
   assert.equal(toClock(plan.legs[1].start), "07:16", "bara turen mot Ropsten godtas");
+});
+
+// Kontoret på Hangövägen 18 från 2026-10-01. Buss 76 stannar utanför och vid
+// Djurgårdsbron, en promenad från båten vid Allmänna gränd.
+const HANGO = data.scenarios.destinations.find((d) => d.id === "hangovagen_office");
+
+test("buss 76: promenaden från båten tajmas mot bussen vid Djurgårdsbron", () => {
+  // Båt 07:27 -> Allmänna gränd 07:36, 16 min till Djurgårdsbron = 07:52, plus
+  // fyra minuters bytesmarginal. 07:50 hinns inte, 07:58 går åt fel håll.
+  const ctx = ctxAt("07:00", {
+    sites: {
+      1442: [{ line: "80", mode: "SHIP", scheduled: "07:27", destination: "Nybroplan" }],
+      1100: [
+        { line: "76", mode: "BUS", scheduled: "07:50", destination: "Ropsten", directionCode: 2 },
+        { line: "76", mode: "BUS", scheduled: "07:58", destination: "Norra Hammarbyhamnen", directionCode: 1 },
+        { line: "76", mode: "BUS", scheduled: "08:10", destination: "Ropsten", directionCode: 2 },
+      ],
+    },
+  });
+  const plan = planScenario(byId("boat_walk_bus76"), HANGO, ctx);
+  assert.ok(!plan.broken, plan.broken?.reason);
+  assert.equal(toClock(plan.leaveAt), "07:24");
+  const bus = plan.legs.find((l) => l.line === "76");
+  assert.equal(toClock(bus.start), "08:10");
+  assert.equal(bus.wait, 18, "väntan vid bron, från 07:52");
+  assert.equal(toClock(plan.arrive), "08:24", "13 min med 76 och en minut till entrén");
+});
+
+test("buss 76 hem: gå från kontoret lagom till bussen", () => {
+  // 76 16:04 -> Djurgårdsbron 16:17, gång till Allmänna gränd 16:33. Båten 16:33
+  // hinns inte med bytesmarginalen, så det blir 16:48. 16:02 går åt fel håll.
+  const plan = planScenario(byId("boat_walk_bus76"), HANGO, homeCtx("16:00", {
+    1159: [
+      { line: "76", mode: "BUS", scheduled: "16:02", destination: "Ropsten", directionCode: 2 },
+      { line: "76", mode: "BUS", scheduled: "16:04", destination: "Norra Hammarbyhamnen", directionCode: 1 },
+    ],
+  }));
+  assert.ok(!plan.broken, plan.broken?.reason);
+  assert.equal(plan.label, "Buss 76 till Djurgårdsbron, promenad till båten");
+  assert.equal(toClock(plan.leaveAt), "16:03", "en minut till hållplatsen");
+  assert.equal(toClock(plan.legs.find((l) => l.mode === "SHIP").start), "16:48");
+});
+
+test("76-vägen finns bara för Hangövägen och kommer tvåa efter cykeln", () => {
+  assert.equal(planScenario(byId("boat_walk_bus76"), TEGEL, ctxAt("07:00")), null);
+  const s = byId("boat_walk_bus76");
+  assert.equal(s.priority, 2);
+  assert.equal(s.priority_home, 2);
+});
+
+test("båten till Värtahamnen vilar tills bryggan finns, men står först i kön", () => {
+  const s = byId("boat_vartahamnen");
+  assert.equal(s.status, "dormant");
+  assert.equal(planScenario(s, HANGO, ctxAt("07:00")), null);
+  const awake = data.scenarios.scenarios.filter((x) => x.status !== "dormant");
+  assert.ok(awake.every((x) => x.priority > s.priority), "förstahandsval när den väcks");
+  assert.ok(planAll(HANGO, ctxAt("07:00")).every((p) => p.id !== "boat_vartahamnen"));
 });
