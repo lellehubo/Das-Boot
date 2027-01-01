@@ -1,6 +1,6 @@
 // "Till fots": on the walk from the boat to the office, or back, is a bus or
 // tram about to catch up with you, and is it worth waiting for? Away from the
-// walk it plans from wherever you are instead, with the same three lines.
+// walk it plans from wherever you are instead, with those lines and buss 76.
 //
 // Owns the GPS watch, its own departure fetching and the #jWalk panel. The
 // Jobbet view hands it the destination, the direction and the boats home, and
@@ -87,6 +87,8 @@ export async function createWalkMode(deps) {
   }
   // The walk ends at the office going to work and at the pier going home.
   const goal = () => route.points.at(-1);
+  // Lines the rail follows along the walk. Any other line leaves it.
+  const onRail = (line) => route.lines.some((l) => l.line === line);
 
   function sitesToFetch() {
     if (farAway()) {
@@ -104,13 +106,24 @@ export async function createWalkMode(deps) {
       for (const id of line.stops) ids.add(geo.pointById(route, id).siteId);
     }
     if (route.direction === geo.TO_HOME) ids.add(PIER_SITE);
-    // The rail only knows single rides. The two best changes get their boards too,
-    // so a trip like buss 1 from Gärdet and on with 67 from Karlaplan can be offered.
+    // The rail only knows single rides on its own lines. The two best changes get
+    // their boards too, so a trip like buss 1 from Gärdet and on with 67 from
+    // Karlaplan can be offered, and so do the nearest stops of lines that leave
+    // the walk, like buss 76 from Djurgårdsbron or from outside the office.
     const start = startPoint();
     if (start) {
-      for (const t of anywhere.plan(legs, start, goal(), route.minutesPerMetre).transfers.slice(0, 2)) {
+      const p = anywhere.plan(legs, start, goal(), route.minutesPerMetre);
+      for (const t of p.transfers.slice(0, 2)) {
         ids.add(t.from.stops[t.j].site_id);
         ids.add(t.to.stops[t.k].site_id);
+      }
+      for (const leg of new Set(p.boardings.map((b) => b.leg))) {
+        if (onRail(leg.line)) continue;
+        p.boardings
+          .filter((b) => b.leg === leg)
+          .sort((a, b) => a.reach - b.reach)
+          .slice(0, 2)
+          .forEach((b) => ids.add(leg.stops[b.i].site_id));
       }
     }
     return [...ids];
@@ -240,7 +253,9 @@ export async function createWalkMode(deps) {
 
     const change = betterChange(advice, pick, now);
     host.innerHTML =
-      (change ? tripCard(change, now, `Utan byte: ${railSummary(advice, pick)}.`) : headline(advice, pick, now)) +
+      (change
+        ? tripCard(change, now, `${change.rides.length > 1 ? "Utan byte" : "Längs promenaden"}: ${railSummary(advice, pick)}.`)
+        : headline(advice, pick, now)) +
       rail.railHtml({
         route,
         vehicles,
@@ -346,7 +361,7 @@ export async function createWalkMode(deps) {
     const best = list[0];
     if (!best) {
       const why = feeds.size
-        ? `Ingen 67, 7 eller 1 inom ${anywhere.MAX_WALK_MIN} min härifrån tar dig till ${where} fortare.`
+        ? `Ingen 67, 7, 1 eller 76 inom ${anywhere.MAX_WALK_MIN} min härifrån tar dig till ${where} fortare.`
         : "Hämtar avgångar…";
       return card("Gå", clock(r.onFoot), finish(r.onFoot), esc(why), "");
     }
@@ -362,9 +377,10 @@ export async function createWalkMode(deps) {
   }
 
   /**
-   * On the walk, a trip with a change that beats what the rail recommends, or
-   * null. The rail only weighs single rides, so this is how buss 1 from Gärdet
-   * and on with 67 from Karlaplan gets offered.
+   * On the walk, a trip the rail cannot show that beats what it recommends, or
+   * null. The rail only weighs single rides on its own lines, so this is how buss
+   * 1 from Gärdet and on with 67 from Karlaplan gets offered, and buss 76, which
+   * leaves the walk at Djurgårdsbron and stops outside the office.
    */
   function betterChange(advice, pick, now) {
     const start = startPoint();
@@ -374,7 +390,7 @@ export async function createWalkMode(deps) {
     const score = (finishAt) => (home ? (boatAfter(finishAt) ?? finishAt) : finishAt);
     const railScore = score(pick ? pick.finishAt : advice.onFoot);
     const t = r.trips
-      .filter((x) => x.rides.length > 1)
+      .filter((x) => x.rides.length > 1 || !onRail(x.rides[0].line))
       .map((x) => ({ ...x, boat: boatAfter(x.finishAt) }))
       .sort((a, b) => score(a.finishAt) - score(b.finishAt) || b.leaveAt - a.leaveAt)[0];
     return t && score(t.finishAt) < railScore - (home ? 0.5 : 2) ? t : null;
@@ -423,7 +439,7 @@ export async function createWalkMode(deps) {
     parts.push(age == null ? "Hämtar avgångar…" : age > 90 ? `Avgångarna är ${Math.round(age / 60)} min gamla.` : "Realtid från SL.");
     if (manual && Date.now() - manual.at < MANUAL_MS) parts.push("Räknar från hållplatsen du tappade.");
     else if (farAway())
-      parts.push(`Utanför promenadvägen: räknar från din position, bara 67, 7 och 1. GPS ±${Math.round(fix.accuracy)} m.`);
+      parts.push(`Utanför promenadvägen: räknar från din position, bara 67, 7, 1 och 76. GPS ±${Math.round(fix.accuracy)} m.`);
     else if (fix && fix.offPath <= OFF_PATH_M) parts.push(`GPS ±${Math.round(fix.accuracy)} m.`);
     parts.push("Gångtiderna mellan hållplatserna är uppskattade.");
     return parts.join(" ");
