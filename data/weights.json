@@ -16,13 +16,13 @@
     ],
     "allowed_bus_lines": [
       "67",
-      "1"
-    ],
-    "candidate_bus_lines": [
-      "72",
+      "1",
       "76"
     ],
-    "candidate_note": "Buss 72 gar Karlaplan till Frihamnen. Buss 76 gar Nybroplan till Frihamnen pa 13 minuter och passerar Hangovagen-omradet. Ingen av dem ar bekraftad av anvandaren. Flytta upp till allowed_bus_lines forst efter att han sagt att han gillar dem. Buss 1 flyttades upp 2026-08-21 pa hans begaran: den gar Karlaplan-Gardet, och Gardet ligger 5 min fran kontoret.",
+    "candidate_bus_lines": [
+      "72"
+    ],
+    "candidate_note": "Buss 72 gar Karlaplan till Frihamnen och ar inte bekraftad av anvandaren. Flytta upp till allowed_bus_lines forst efter att han sagt att han gillar den. Buss 1 flyttades upp 2026-08-21 pa hans begaran. Buss 76 flyttades upp 2027-01-01: den stannar utanfor kontoret pa Hangovagen och vid Djurgardsbron, och han vill kunna ta den dit till fots fran baten.",
     "allowed_tram_lines": [
       "7"
     ],

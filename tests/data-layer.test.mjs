@@ -61,7 +61,7 @@ test("varje linje vet vilken riktningskod som är framåt", async () => {
   const data = await loadData();
   // Avläst ur SL:s realtidsflöde, inte gissat. Utan den kan ett ben inte skilja
   // en tur mot Karlaplan från en mot Blockhusudden.
-  const väntat = { 80: 1, 7: 2, 67: 2, 13: 1 };
+  const väntat = { 80: 1, 7: 2, 67: 2, 13: 1, 76: 2 };
   for (const [linje, kod] of Object.entries(väntat)) {
     const seq = data.lineSequences.get(linje);
     assert.ok(seq, `linje ${linje} saknar sekvens`);
@@ -77,9 +77,12 @@ test("destination väljs på datum, överlapp ger flera träffar", async () => {
   assert.deepEqual(destinationsFor(data, "2026-11-01").map((d) => d.id), ["hangovagen_office"]);
 });
 
+// Scenarierna slås upp på id: ordningen i filen ändras när vägar kommer till.
+const scenarioIn = (scenarios, id) => scenarios.scenarios.find((s) => s.id === id);
+
 test("avvisar scenario som pekar på okänd nod", async () => {
   const scenarios = realData("scenarios");
-  scenarios.scenarios[0].legs[1].to = "atlantis";
+  scenarioIn(scenarios, "boat_bike_djurgarden").legs[1].to = "atlantis";
   stubFetch({ scenarios });
   await assert.rejects(loadData(), (err) => {
     assert.ok(err instanceof DataError);
@@ -90,7 +93,7 @@ test("avvisar scenario som pekar på okänd nod", async () => {
 
 test("avvisar gångben utan tid i leg-times", async () => {
   const scenarios = realData("scenarios");
-  scenarios.scenarios[1].legs.push({ type: "walk", from: "ropsten", to: "karlaplan" });
+  scenarioIn(scenarios, "boat_tram_strandvagen").legs.push({ type: "walk", from: "ropsten", to: "karlaplan" });
   stubFetch({ scenarios });
   await assert.rejects(loadData(), (err) => {
     assert.match(err.message, /ingen tid i leg-times för ropsten -> karlaplan/);
@@ -100,7 +103,7 @@ test("avvisar gångben utan tid i leg-times", async () => {
 
 test("avvisar blockerat trafikslag", async () => {
   const scenarios = realData("scenarios");
-  scenarios.scenarios[2].legs[3].mode = "METRO";
+  scenarioIn(scenarios, "boat_bus67_karlaplan").legs[3].mode = "METRO";
   stubFetch({ scenarios });
   await assert.rejects(loadData(), (err) => {
     assert.match(err.message, /trafikslaget METRO är blockerat/);
@@ -110,10 +113,10 @@ test("avvisar blockerat trafikslag", async () => {
 
 test("avvisar busslinje utanför allowed_bus_lines", async () => {
   const scenarios = realData("scenarios");
-  scenarios.scenarios[2].legs[3].line = "76"; // ligger i candidate, inte allowed
+  scenarioIn(scenarios, "boat_bus67_karlaplan").legs[3].line = "72"; // ligger i candidate, inte allowed
   stubFetch({ scenarios });
   await assert.rejects(loadData(), (err) => {
-    assert.match(err.message, /linje 76 \(BUS\) saknas i allowed-listan/);
+    assert.match(err.message, /linje 72 \(BUS\) saknas i allowed-listan/);
     return true;
   });
 });
@@ -134,8 +137,8 @@ test("avvisar icke-båtben utan restid", async () => {
 
 test("rapporterar alla fel samtidigt, inte ett i taget", async () => {
   const scenarios = realData("scenarios");
-  scenarios.scenarios[0].legs[1].to = "atlantis";
-  scenarios.scenarios[1].legs[3].line = "999";
+  scenarioIn(scenarios, "boat_bike_djurgarden").legs[1].to = "atlantis";
+  scenarioIn(scenarios, "boat_bus67_karlaplan").legs[3].line = "999";
   stubFetch({ scenarios });
   await assert.rejects(loadData(), (err) => {
     assert.ok(err.problems.length >= 2, `väntade flera fel, fick ${err.problems.length}`);

@@ -1,7 +1,7 @@
 {
  "schema_version": 1,
- "note": "Alla hallplatser for 67, 7 och 1 i bada riktningar, byggd av tools/build-line-stops.py ur Journey Planner och /v1/sites. min ar planerade minuter fran forsta hallplatsen, for att rakna restid mellan tva hallplatser.",
- "built": "2026-12-16",
+ "note": "Alla hallplatser for 67, 7 och 1 i bada riktningar, och 76 mellan Djurgardsbron och Ropsten, byggd av tools/build-line-stops.py ur Journey Planner och /v1/sites. min ar planerade minuter fran forsta hallplatsen, for att rakna restid mellan tva hallplatser.",
+ "built": "2027-01-01",
  "lines": {
   "67": {
    "mode": "BUS",
@@ -372,6 +372,13 @@
       "lat": 59.3451,
       "lon": 18.05991,
       "min": 31.5
+     },
+     {
+      "name": "Stadsbiblioteket",
+      "site_id": 1030,
+      "lat": 59.343781,
+      "lon": 18.05461,
+      "min": 33.0
      },
      {
       "name": "Odenplan",
@@ -765,7 +772,7 @@
       "site_id": 1011,
       "lat": 59.335906,
       "lon": 18.066387,
-      "min": 19.6
+      "min": 19.4
      },
      {
       "name": "Hötorget",
@@ -779,14 +786,14 @@
       "site_id": 1007,
       "lat": 59.333166,
       "lon": 18.054224,
-      "min": 24.0
+      "min": 23.9
      },
      {
       "name": "Kungsbroplan",
       "site_id": 1210,
       "lat": 59.332346,
       "lon": 18.04878,
-      "min": 25.4
+      "min": 25.3
      },
      {
       "name": "Scheelegatan",
@@ -824,6 +831,13 @@
       "min": 33.3
      },
      {
+      "name": "Västerbroplan",
+      "site_id": 1270,
+      "lat": 59.328305,
+      "lon": 18.020115,
+      "min": 34.6
+     },
+     {
       "name": "Fria Ukrainas plats",
       "site_id": 1271,
       "lat": 59.327283,
@@ -856,7 +870,7 @@
       "site_id": 9811,
       "lat": 59.32407,
       "lon": 17.994594,
-      "min": 43.4
+      "min": 42.9
      }
     ],
     "2": [
@@ -872,21 +886,21 @@
       "site_id": 1276,
       "lat": 59.325766,
       "lon": 18.002885,
-      "min": 2.3
+      "min": 2.4
      },
      {
       "name": "Lilla Essingen",
       "site_id": 1275,
       "lat": 59.325628,
       "lon": 18.009308,
-      "min": 4.0
+      "min": 4.1
      },
      {
       "name": "Wivalliusgatan",
       "site_id": 1272,
       "lat": 59.326559,
       "lon": 18.013207,
-      "min": 5.1
+      "min": 5.2
      },
      {
       "name": "Fria Ukrainas plats",
@@ -896,18 +910,25 @@
       "min": 6.2
      },
      {
+      "name": "Västerbroplan",
+      "site_id": 1270,
+      "lat": 59.328176,
+      "lon": 18.02033,
+      "min": 7.3
+     },
+     {
       "name": "Mariebergsgatan",
       "site_id": 1231,
       "lat": 59.331769,
       "lon": 18.025424,
-      "min": 10.1
+      "min": 10.2
      },
      {
       "name": "Fridhemsplan",
       "site_id": 9115,
       "lat": 59.332703,
       "lon": 18.029044,
-      "min": 12.3
+      "min": 12.4
      },
      {
       "name": "S:t Eriksgatan",
@@ -921,140 +942,317 @@
       "site_id": 1214,
       "lat": 59.333501,
       "lon": 18.040021,
-      "min": 15.5
+      "min": 15.4
      },
      {
       "name": "Scheelegatan",
       "site_id": 1220,
       "lat": 59.332671,
       "lon": 18.046328,
-      "min": 17.4
+      "min": 17.2
      },
      {
       "name": "Cityterminalen (på Kungsbron)",
       "site_id": 1007,
       "lat": 59.333235,
       "lon": 18.054484,
-      "min": 19.8
+      "min": 20.0
      },
      {
       "name": "Hötorget",
       "site_id": 9119,
       "lat": 59.335283,
       "lon": 18.062452,
-      "min": 23.3
+      "min": 23.4
      },
      {
       "name": "Regeringsgatan",
       "site_id": 1011,
       "lat": 59.335906,
       "lon": 18.066306,
-      "min": 24.3
+      "min": 24.6
      },
      {
       "name": "Stureplan (på Sturegatan)",
       "site_id": 1010,
       "lat": 59.336552,
       "lon": 18.073151,
-      "min": 26.2
+      "min": 26.6
      },
      {
       "name": "Linnégatan",
       "site_id": 1127,
       "lat": 59.338691,
       "lon": 18.074921,
-      "min": 27.4
+      "min": 27.9
      },
      {
       "name": "Humlegården (på Karlavägen)",
       "site_id": 1128,
       "lat": 59.340249,
       "lon": 18.076987,
-      "min": 28.5
+      "min": 29.1
      },
      {
       "name": "Nybrogatan",
       "site_id": 1125,
       "lat": 59.339475,
       "lon": 18.080742,
-      "min": 29.6
+      "min": 30.2
      },
      {
       "name": "Jungfrugatan",
       "site_id": 1124,
       "lat": 59.341756,
       "lon": 18.085665,
-      "min": 31.8
+      "min": 32.6
      },
      {
       "name": "Värtavägen",
       "site_id": 1115,
       "lat": 59.33986,
       "lon": 18.093336,
-      "min": 35.3
+      "min": 36.4
      },
      {
       "name": "Storskärsgatan",
       "site_id": 1143,
       "lat": 59.342045,
       "lon": 18.097478,
-      "min": 36.1
+      "min": 37.2
      },
      {
       "name": "Kampementsbacken",
       "site_id": 1142,
       "lat": 59.346213,
       "lon": 18.101879,
-      "min": 37.4
+      "min": 38.5
      },
      {
       "name": "Gärdet",
       "site_id": 9221,
       "lat": 59.348434,
       "lon": 18.102382,
-      "min": 38.3
+      "min": 39.4
      },
      {
       "name": "Sandhamnsplan",
       "site_id": 1141,
       "lat": 59.346716,
       "lon": 18.107584,
-      "min": 41.0
+      "min": 41.9
      },
      {
       "name": "Rökubbsgatan",
       "site_id": 1140,
       "lat": 59.344229,
       "lon": 18.110072,
-      "min": 42.9
+      "min": 43.6
      },
      {
       "name": "Östhammarsgatan",
       "site_id": 1175,
       "lat": 59.34291,
       "lon": 18.11044,
-      "min": 43.9
+      "min": 44.5
      },
      {
       "name": "Sehlstedtsgatan",
       "site_id": 1173,
       "lat": 59.342214,
       "lon": 18.112812,
-      "min": 45.4
+      "min": 45.8
      },
      {
       "name": "Frihamnsporten",
       "site_id": 1171,
       "lat": 59.340844,
       "lon": 18.113989,
-      "min": 46.6
+      "min": 46.9
      },
      {
       "name": "Frihamnen",
       "site_id": 1170,
       "lat": 59.341156,
       "lon": 18.117627,
-      "min": 49.3
+      "min": 49.4
+     }
+    ]
+   }
+  },
+  "76": {
+   "mode": "BUS",
+   "directions": {
+    "1": [
+     {
+      "name": "Ropsten",
+      "site_id": 9220,
+      "lat": 59.357872,
+      "lon": 18.103811,
+      "min": 0.0
+     },
+     {
+      "name": "Värtahamnens färjeterminal",
+      "site_id": 1154,
+      "lat": 59.351388,
+      "lon": 18.109416,
+      "min": 3.0
+     },
+     {
+      "name": "Hangövägen",
+      "site_id": 1159,
+      "lat": 59.348571,
+      "lon": 18.111267,
+      "min": 4.2
+     },
+     {
+      "name": "Malmvägen",
+      "site_id": 1176,
+      "lat": 59.347463,
+      "lon": 18.11354,
+      "min": 5.0
+     },
+     {
+      "name": "Frihamnen",
+      "site_id": 1170,
+      "lat": 59.341857,
+      "lon": 18.118408,
+      "min": 8.0
+     },
+     {
+      "name": "Frihamnsporten",
+      "site_id": 1171,
+      "lat": 59.340043,
+      "lon": 18.114438,
+      "min": 10.0
+     },
+     {
+      "name": "Lindarängsvägen",
+      "site_id": 1172,
+      "lat": 59.339498,
+      "lon": 18.112551,
+      "min": 10.5
+     },
+     {
+      "name": "Filmhuset",
+      "site_id": 1146,
+      "lat": 59.339095,
+      "lon": 18.10391,
+      "min": 12.1
+     },
+     {
+      "name": "Oxenstiernsgatan",
+      "site_id": 1117,
+      "lat": 59.337335,
+      "lon": 18.102382,
+      "min": 13.6
+     },
+     {
+      "name": "Radiohuset",
+      "site_id": 1110,
+      "lat": 59.334999,
+      "lon": 18.100451,
+      "min": 14.5
+     },
+     {
+      "name": "Berwaldhallen",
+      "site_id": 1410,
+      "lat": 59.332992,
+      "lon": 18.098286,
+      "min": 15.3
+     },
+     {
+      "name": "Djurgårdsbron",
+      "site_id": 1100,
+      "lat": 59.331925,
+      "lon": 18.092169,
+      "min": 16.6
+     }
+    ],
+    "2": [
+     {
+      "name": "Djurgårdsbron",
+      "site_id": 1100,
+      "lat": 59.331746,
+      "lon": 18.092672,
+      "min": 0.0
+     },
+     {
+      "name": "Berwaldhallen",
+      "site_id": 1410,
+      "lat": 59.33252,
+      "lon": 18.096975,
+      "min": 1.0
+     },
+     {
+      "name": "Radiohuset",
+      "site_id": 1110,
+      "lat": 59.335759,
+      "lon": 18.10117,
+      "min": 2.7
+     },
+     {
+      "name": "Filmhuset",
+      "site_id": 1146,
+      "lat": 59.339443,
+      "lon": 18.107018,
+      "min": 4.8
+     },
+     {
+      "name": "Lindarängsvägen",
+      "site_id": 1172,
+      "lat": 59.339498,
+      "lon": 18.11239,
+      "min": 5.9
+     },
+     {
+      "name": "Frihamnsporten",
+      "site_id": 1171,
+      "lat": 59.339979,
+      "lon": 18.114474,
+      "min": 7.9
+     },
+     {
+      "name": "Frihamnen",
+      "site_id": 1170,
+      "lat": 59.341156,
+      "lon": 18.117627,
+      "min": 8.9
+     },
+     {
+      "name": "Frihamnens färjeterminal",
+      "site_id": 1169,
+      "lat": 59.342558,
+      "lon": 18.118768,
+      "min": 9.5
+     },
+     {
+      "name": "Malmvägen",
+      "site_id": 1176,
+      "lat": 59.347632,
+      "lon": 18.113549,
+      "min": 12.0
+     },
+     {
+      "name": "Hangövägen",
+      "site_id": 1159,
+      "lat": 59.34859,
+      "lon": 18.110728,
+      "min": 12.9
+     },
+     {
+      "name": "Värtahamnens färjeterminal",
+      "site_id": 1154,
+      "lat": 59.351461,
+      "lon": 18.109425,
+      "min": 14.9
+     },
+     {
+      "name": "Ropsten",
+      "site_id": 9220,
+      "lat": 59.357872,
+      "lon": 18.103811,
+      "min": 22.9
      }
     ]
    }

@@ -19,7 +19,7 @@
     "gardet": { "label": "Gärdet", "lat": 59.34808, "lon": 18.10228, "site_id": 9221 },
     "sandhamnsplan": { "label": "Sandhamnsplan", "lat": 59.34679, "lon": 18.10743, "site_id": 1141 },
     "tegeluddsvagen_3": { "label": "Tegeluddsvägen 3", "lat": 59.35045, "lon": 18.1013 },
-    "hangovagen_office": { "label": "Hangövägen", "lat": 59.3487, "lon": 18.1115 }
+    "hangovagen_office": { "label": "Hangövägen 18", "lat": 59.34847, "lon": 18.11106 }
   },
   "trunk": [
     "allmanna_grand",

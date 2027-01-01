@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build data/line-stops.json: every stop of buss 67, spårvagn 7 and buss 1.
+"""Build data/line-stops.json: every stop of buss 67, spårvagn 7, buss 1 and buss 76.
 
 "Till fots" plans from wherever the phone is, so it needs each line's whole
 route, not only the stretch along the walk. For each line and direction this
@@ -11,7 +11,7 @@ the stop areas in /v1/sites.
 Journey Planner prefers the metro for long trips, so several departure times are
 tried and only a journey that rides the line itself from end to end is kept.
 
-Usage: python tools/build-line-stops.py > data/line-stops.json
+Usage: PYTHONIOENCODING=utf-8 python tools/build-line-stops.py > data/line-stops.json
 """
 
 import json
@@ -34,6 +34,12 @@ LINES = {
     "67": {"mode": "BUS", "ends": {1: 1420, 2: 3416}},   # Blockhusudden / Frösundavik
     "7": {"mode": "TRAM", "ends": {1: 1400, 2: 9001}},   # Waldemarsudde / T-Centralen
     "1": {"mode": "BUS", "ends": {1: 9811, 2: 1001}},    # Stora Essingen / Frihamnen
+    # Only Djurgårdsbron to Ropsten, past the office at Hangövägen. West of the
+    # bridge the line runs beside the 7, and Journey Planner will not ride it all
+    # the way from Nybroplan when the metro is quicker. Codes read off the
+    # Hangövägen and Djurgårdsbron boards in January 2027: 1 is towards Norra
+    # Hammarbyhamnen, 2 towards Ropsten.
+    "76": {"mode": "BUS", "ends": {1: 1100, 2: 9220}},   # Djurgårdsbron / Ropsten
 }
 
 
@@ -60,7 +66,10 @@ def minutes(stamp, start):
 
 def ride(line, origin, dest):
     """The stopSequence of one ride on `line` from origin site to dest site."""
+    # A weekday: weekend rides are quicker and would make every change look easier.
     day = datetime.now(timezone.utc) + timedelta(days=1)
+    while day.weekday() >= 5:
+        day += timedelta(days=1)
     for hour in ("0900", "1100", "1300", "1500", "1900"):
         data = get(TRIPS.format(o=gid(origin), d=gid(dest), date=day.strftime("%Y%m%d"), t=hour))
         for journey in data.get("journeys", []):
@@ -86,7 +95,7 @@ def main():
 
     out = {
         "schema_version": 1,
-        "note": "Alla hallplatser for 67, 7 och 1 i bada riktningar, byggd av tools/build-line-stops.py ur Journey Planner och /v1/sites. "
+        "note": "Alla hallplatser for 67, 7 och 1 i bada riktningar, och 76 mellan Djurgardsbron och Ropsten, byggd av tools/build-line-stops.py ur Journey Planner och /v1/sites. "
                 "min ar planerade minuter fran forsta hallplatsen, for att rakna restid mellan tva hallplatser.",
         "built": datetime.now(timezone.utc).date().isoformat(),
         "lines": {},
